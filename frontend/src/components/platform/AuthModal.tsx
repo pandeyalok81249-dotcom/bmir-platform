@@ -62,7 +62,7 @@ export default function AuthModal() {
             <span>Secure Enterprise Workspace</span>
           </div>
           <h2 className="text-2xl font-bold font-heading text-white">
-            {isRegister ? 'Register Researcher Account' : 'Sign in to BMIR Workspace'}
+            {isRegister ? 'Register Researcher Account' : 'Sign in to Research Workspace'}
           </h2>
           <p className="text-xs text-gray-400">
             {isRegister

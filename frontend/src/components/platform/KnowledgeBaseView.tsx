@@ -146,7 +146,7 @@ export default function KnowledgeBaseView() {
 
             <div className="text-xs text-gray-400">
               <strong>Domain:</strong> {selectedDoc.domain} · <strong>Authors:</strong>{' '}
-              {selectedDoc.authors || 'BMIR Research Team'}
+              {selectedDoc.authors || 'Bharat Multisector Innovation & Research Team'}
             </div>
 
             <div className="p-4 rounded-xl bg-[#071426] border border-[#1E3352] text-xs text-gray-200 whitespace-pre-wrap leading-relaxed">

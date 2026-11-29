@@ -14,10 +14,12 @@ export default function Footer() {
           {/* Col 1: Identity */}
           <div className="space-y-4">
             <div className="flex items-center space-x-3">
-              <div className="w-9 h-9 rounded-lg bg-gradient-to-tr from-[#2878FF] to-[#19C7D9] flex items-center justify-center font-bold text-white shadow">
+              <div className="w-9 h-9 rounded-lg bg-gradient-to-tr from-[#2878FF] to-[#19C7D9] flex items-center justify-center font-bold text-white shadow shrink-0">
                 <span>B</span>
               </div>
-              <span className="text-xl font-bold text-white tracking-tight">BMIR 2.0</span>
+              <span className="text-sm sm:text-base font-bold text-white tracking-tight leading-tight">
+                {t.brand.name}
+              </span>
             </div>
             <p className="text-xs text-gray-400 leading-relaxed">
               {t.brand.subheading}
@@ -86,8 +88,8 @@ export default function Footer() {
             </div>
             <p className="text-[11px] leading-relaxed text-gray-400">
               {lang === 'hi'
-                ? 'प्रकाशन पेटेंट की स्वीकृति नहीं है। BMIR किसी भी अविष्कार के लिए झूठी सरकारी या संस्थागत स्वीकृति का दावा नहीं करता है। सभी 17 पेटेंट आवेदन रिकॉर्ड और 3 जर्नल प्रकाशन आधिकारिक रिकॉर्ड पर आधारित हैं।'
-                : 'Publication is not patent grant. BMIR makes no fabricated claims of institutional partnerships, awards, or patent grants. All public claims reflect verified Indian Patent Office filing and gazette records.'}
+                ? 'प्रकाशन पेटेंट की स्वीकृति नहीं है। भारत मल्टीसेक्टर इनोवेशन एंड रिसर्च किसी भी अविष्कार के लिए झूठी सरकारी या संस्थागत स्वीकृति का दावा नहीं करता है। सभी 17 पेटेंट आवेदन रिकॉर्ड और 3 जर्नल प्रकाशन आधिकारिक रिकॉर्ड पर आधारित हैं।'
+                : 'Publication is not patent grant. Bharat Multisector Innovation & Research makes no fabricated claims of institutional partnerships, awards, or patent grants. All public claims reflect verified Indian Patent Office filing and gazette records.'}
             </p>
           </div>
         </div>
@@ -95,7 +97,7 @@ export default function Footer() {
         {/* Bottom Bar */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-gray-500 space-y-4 sm:space-y-0">
           <div>
-            © {new Date().getFullYear()} Bharat Multisector Innovation & Research (BMIR). All rights reserved.
+            © {new Date().getFullYear()} Bharat Multisector Innovation & Research. All rights reserved.
           </div>
           <div className="flex space-x-6">
             <span>Non-Confidential Public Portal</span>

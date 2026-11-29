@@ -4,11 +4,10 @@ import { AppProvider } from '@/lib/context';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://bmirresearch.in'),
-  title: 'BMIR 2.0 | Bharat Multisector Innovation & Research | Official Portal',
+  title: 'Bharat Multisector Innovation & Research | Official Portal',
   description:
     'Enterprise-grade AI research, multidisciplinary engineering, patent intelligence, and global collaboration ecosystem led by independent inventor Binod Pandey, Bhagalpur, Bihar, India.',
   keywords: [
-    'BMIR',
     'Bharat Multisector Innovation & Research',
     'Binod Pandey',
     'Bhagalpur',
@@ -43,7 +42,7 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: 'BMIR 2.0 — Research Beyond Boundaries',
+    title: 'Bharat Multisector Innovation & Research — Research Beyond Boundaries',
     description:
       'Independent multidisciplinary research initiative and AI intelligence workspace for smart agriculture, healthcare, and clean tech.',
     url: 'https://bmirresearch.in',
@@ -55,13 +54,13 @@ export const metadata: Metadata = {
         url: '/assets/bmir_3d_hero_bg.webp',
         width: 1920,
         height: 600,
-        alt: 'BMIR 3D Scientific Innovation & AI Research Laboratory',
+        alt: 'Bharat Multisector Innovation & Research 3D Scientific Innovation & AI Research Laboratory',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'BMIR 2.0 | Bharat Multisector Innovation & Research',
+    title: 'Bharat Multisector Innovation & Research | Official Portal',
     description:
       'Enterprise-grade AI research, multidisciplinary engineering, and patent intelligence by independent inventor Binod Pandey, Bhagalpur, India.',
     images: ['/assets/bmir_3d_hero_bg.webp'],
@@ -75,7 +74,6 @@ const jsonLd = {
       '@type': 'Organization',
       '@id': 'https://bmirresearch.in/#organization',
       name: 'Bharat Multisector Innovation & Research',
-      alternateName: 'BMIR',
       url: 'https://bmirresearch.in',
       logo: 'https://bmirresearch.in/assets/bmir_3d_hero_bg.webp',
       founder: {
@@ -109,7 +107,7 @@ const jsonLd = {
       '@type': 'WebSite',
       '@id': 'https://bmirresearch.in/#website',
       url: 'https://bmirresearch.in',
-      name: 'Bharat Multisector Innovation & Research (BMIR)',
+      name: 'Bharat Multisector Innovation & Research',
       description: 'Official enterprise AI research intelligence and multidisciplinary innovation ecosystem.',
       publisher: {
         '@id': 'https://bmirresearch.in/#organization',

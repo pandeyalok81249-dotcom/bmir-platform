@@ -4,7 +4,7 @@ export const translations = {
   en: {
     brand: {
       name: 'Bharat Multisector Innovation & Research',
-      shortName: 'BMIR',
+      shortName: 'Bharat Multisector Innovation & Research',
       tagline: 'Research Beyond Boundaries. Innovation for a Better World.',
       subheading: 'An independent multidisciplinary research initiative exploring intelligent technologies and practical solutions for real-world challenges.',
       founder: 'Binod Pandey',
@@ -15,7 +15,7 @@ export const translations = {
     },
     nav: {
       home: 'Home',
-      about: 'About BMIR',
+      about: 'About Bharat Multisector Innovation & Research',
       portfolio: 'Innovations',
       projects: 'Research Projects',
       patents: 'Patent Centre',
@@ -32,7 +32,7 @@ export const translations = {
       subheading: 'An independent multidisciplinary research initiative developing responsible artificial intelligence, smart agriculture, clean energy, and public-interest technologies.',
       exploreInnovations: 'Explore Innovations',
       enterLab: 'Enter AI Research Lab',
-      collaborate: 'Collaborate With BMIR',
+      collaborate: 'Collaborate With Bharat Multisector Innovation & Research',
       discoverProjects: 'Discover Research Projects',
       statProjects: 'Innovations & Projects',
       statPatents: 'Patent Application Records',
@@ -40,7 +40,7 @@ export const translations = {
       statFiled: 'Patent-Filed Innovations',
     },
     about: {
-      title: 'About BMIR',
+      title: 'About Bharat Multisector Innovation & Research',
       subtitle: 'Multidisciplinary Scientific Exploration & Independent Engineering',
       visionTitle: 'Our Vision',
       visionText: 'To create an internationally accessible research and innovation ecosystem connecting inventors, scientists, engineers, academic institutions, and technology enterprises.',
@@ -53,7 +53,7 @@ export const translations = {
       methodology2: '2. Scientific Feasibility Modeling: Grounded in conservation laws, physical limits, and material chemistry.',
       methodology3: '3. Rapid Prototyping: Iterative mechatronic and software prototyping with transparent limitations.',
       methodology4: '4. Institutional Validation: Partnering with accredited universities and laboratories for peer-reviewed validation.',
-      disclaimerNotice: 'Transparent Verification Notice: BMIR strictly distinguishes between unverified research concepts, filed patent applications, and granted patents. No patent grant or institutional endorsement is claimed without verified documentation.',
+      disclaimerNotice: 'Transparent Verification Notice: Bharat Multisector Innovation & Research strictly distinguishes between unverified research concepts, filed patent applications, and granted patents. No patent grant or institutional endorsement is claimed without verified documentation.',
     },
     portfolio: {
       title: 'Innovation Portfolio',
@@ -74,7 +74,7 @@ export const translations = {
     patents: {
       title: 'Patent & Intellectual Property Centre',
       subtitle: 'Transparent documentation of verified patent filings, publication gazettes, and legal priority records',
-      disclaimer: 'LEGAL NOTICE: In strict accordance with the Indian Patent Act 1970, patent application filing and official journal publication do NOT constitute a granted patent. BMIR distinguishes ideas, provisional applications, complete specifications, and published records.',
+      disclaimer: 'LEGAL NOTICE: In strict accordance with the Indian Patent Act 1970, patent application filing and official journal publication do NOT constitute a granted patent. Bharat Multisector Innovation & Research distinguishes ideas, provisional applications, complete specifications, and published records.',
       searchPlaceholder: 'Search by patent application number or invention title...',
       allTypes: 'All Statuses',
       publishedTab: 'Journal Published (Official Gazette)',
@@ -94,7 +94,7 @@ export const translations = {
     },
     collaboration: {
       title: 'Global Collaboration Portal',
-      subtitle: 'Partner with BMIR for joint academic research, prototype testing, technical reviews, and technology licensing',
+      subtitle: 'Partner with Bharat Multisector Innovation & Research for joint academic research, prototype testing, technical reviews, and technology licensing',
       formTitle: 'Submit Collaboration Proposal',
       name: 'Full Name & Title',
       email: 'Official Email Address',
@@ -110,14 +110,14 @@ export const translations = {
     },
     contact: {
       title: 'Global Contact Centre',
-      subtitle: 'Connect with Binod Pandey and the BMIR research team',
+      subtitle: 'Connect with Binod Pandey and the Bharat Multisector Innovation & Research research team',
       headquarters: 'Research Headquarters',
       address: 'Bhagalpur, Bihar, India - 812001',
       directPhone: 'Direct Phone & Research Line',
       scheduleMeeting: 'Request Technical Meeting',
     },
     platform: {
-      labTitle: 'BMIR AI Research Intelligence Platform',
+      labTitle: 'Bharat Multisector Innovation & Research AI Research Intelligence Platform',
       labSubtitle: 'Enterprise Multi-Model Research & Innovation Workspace',
       dashboard: 'Overview Dashboard',
       assistant: 'AI Research Assistant',
@@ -135,7 +135,7 @@ export const translations = {
   hi: {
     brand: {
       name: 'भारत मल्टीसेक्टर इनोवेशन एंड रिसर्च',
-      shortName: 'BMIR',
+      shortName: 'भारत मल्टीसेक्टर इनोवेशन एंड रिसर्च',
       tagline: 'सीमाओं से परे अनुसंधान। बेहतर विश्व के लिए नवाचार।',
       subheading: 'वास्तविक समस्याओं के समाधान हेतु बुद्धिमान प्रौद्योगिकियों और व्यावहारिक समाधानों की खोज करने वाली एक स्वतंत्र बहुविषयक अनुसंधान पहल।',
       founder: 'बिनोद पांडे',
@@ -146,7 +146,7 @@ export const translations = {
     },
     nav: {
       home: 'मुख्य पृष्ठ',
-      about: 'BMIR परिचय',
+      about: 'भारत मल्टीसेक्टर इनोवेशन एंड रिसर्च परिचय',
       portfolio: 'आविष्कार',
       projects: 'अनुसंधान परियोजनाएं',
       patents: 'पेटेंट केंद्र',
@@ -163,7 +163,7 @@ export const translations = {
       subheading: 'कृषि, स्वास्थ्य सेवा, स्वच्छ ऊर्जा और जनहित प्रौद्योगिकियों के लिए जिम्मेदार आर्टिफिशियल इंटेलिजेंस विकसित करने वाली स्वतंत्र पहल।',
       exploreInnovations: 'आविष्कार देखें',
       enterLab: 'AI रिसर्च लैब में प्रवेश करें',
-      collaborate: 'BMIR के साथ सहयोग करें',
+      collaborate: 'भारत मल्टीसेक्टर इनोवेशन एंड रिसर्च के साथ सहयोग करें',
       discoverProjects: 'शोध परियोजनाएं खोजें',
       statProjects: 'आविष्कार एवं परियोजनाएं',
       statPatents: 'पेटेंट आवेदन रिकॉर्ड',
@@ -171,7 +171,7 @@ export const translations = {
       statFiled: 'पेटेंट-दाखिल आविष्कार',
     },
     about: {
-      title: 'BMIR का परिचय',
+      title: 'भारत मल्टीसेक्टर इनोवेशन एंड रिसर्च का परिचय',
       subtitle: 'बहुविषयक वैज्ञानिक अनुसंधान एवं स्वतंत्र इंजीनियरिंग',
       visionTitle: 'हमारा दृष्टिकोण',
       visionText: 'आविष्कारकों, वैज्ञानिकों, इंजीनियरों, शैक्षणिक संस्थानों और औद्योगिक उद्यमों को जोड़ने वाला एक अंतरराष्ट्रीय स्तर पर सुलभ पारिस्थितिकी तंत्र बनाना।',
@@ -184,7 +184,7 @@ export const translations = {
       methodology2: '2. वैज्ञानिक व्यवहार्यता मॉडलिंग: भौतिकी और सामग्री विज्ञान के नियमों पर आधारित।',
       methodology3: '3. प्रोटोटाइप विकास: पारदर्शी सीमाओं के साथ मेक्ट्रोनिक और सॉफ्टवेयर विकास।',
       methodology4: '4. संस्थागत सत्यापन: प्रतिष्ठित विश्वविद्यालयों और प्रयोगशालाओं के साथ साझेदारी।',
-      disclaimerNotice: 'पारदर्शिता सूचना: BMIR अप्रमाणित अवधारणाओं, दाखिल आवेदनों और स्वीकृत पेटेंटों के बीच स्पष्ट अंतर रखता है। किसी भी संस्थागत अनुमोदन का असत्यापित दावा नहीं किया जाता।',
+      disclaimerNotice: 'पारदर्शिता सूचना: भारत मल्टीसेक्टर इनोवेशन एंड रिसर्च अप्रमाणित अवधारणाओं, दाखिल आवेदनों और स्वीकृत पेटेंटों के बीच स्पष्ट अंतर रखता है। किसी भी संस्थागत अनुमोदन का असत्यापित दावा नहीं किया जाता।',
     },
     portfolio: {
       title: 'नवाचार पोर्टफोलियो',
@@ -205,7 +205,7 @@ export const translations = {
     patents: {
       title: 'पेटेंट एवं बौद्धिक संपदा केंद्र',
       subtitle: 'सत्यापित पेटेंट फाइलिंग, राजपत्र प्रकाशन और कानूनी स्थिति का पारदर्शी प्रलेखन',
-      disclaimer: 'कानूनी सूचना: भारतीय पेटेंट अधिनियम 1970 के तहत, आवेदन दाखिल करना या आधिकारिक जर्नल में प्रकाशित होना पेटेंट स्वीकृति (Grant) नहीं है। BMIR विचारों, अनंतिम आवेदनों और पूर्ण विशिष्टताओं के बीच स्पष्ट अंतर रखता है।',
+      disclaimer: 'कानूनी सूचना: भारतीय पेटेंट अधिनियम 1970 के तहत, आवेदन दाखिल करना या आधिकारिक जर्नल में प्रकाशित होना पेटेंट स्वीकृति (Grant) नहीं है। भारत मल्टीसेक्टर इनोवेशन एंड रिसर्च विचारों, अनंतिम आवेदनों और पूर्ण विशिष्टताओं के बीच स्पष्ट अंतर रखता है।',
       searchPlaceholder: 'आवेदन संख्या या शीर्षक से खोजें...',
       allTypes: 'सभी स्थितियां',
       publishedTab: 'जर्नल प्रकाशित (आधिकारिक राजपत्र)',
@@ -225,7 +225,7 @@ export const translations = {
     },
     collaboration: {
       title: 'वैश्विक सहयोग पोर्टल',
-      subtitle: 'संयुक्त शोध, प्रोटोटाइप परीक्षण, तकनीकी समीक्षा और प्रौद्योगिकी लाइसेंसिंग हेतु BMIR से जुड़ें',
+      subtitle: 'संयुक्त शोध, प्रोटोटाइप परीक्षण, तकनीकी समीक्षा और प्रौद्योगिकी लाइसेंसिंग हेतु भारत मल्टीसेक्टर इनोवेशन एंड रिसर्च से जुड़ें',
       formTitle: 'सहयोग प्रस्ताव प्रस्तुत करें',
       name: 'पूरा नाम एवं पद',
       email: 'ईमेल पता',
@@ -241,14 +241,14 @@ export const translations = {
     },
     contact: {
       title: 'वैश्विक संपर्क केंद्र',
-      subtitle: 'बिनोद पांडे और BMIR अनुसंधान टीम से संपर्क करें',
+      subtitle: 'बिनोद पांडे और भारत मल्टीसेक्टर इनोवेशन एंड रिसर्च अनुसंधान टीम से संपर्क करें',
       headquarters: 'अनुसंधान मुख्यालय',
       address: 'भागलपुर, बिहार, भारत - 812001',
       directPhone: 'सीधा फोन एवं अनुसंधान हेल्पलाइन',
       scheduleMeeting: 'तकनीकी बैठक का अनुरोध करें',
     },
     platform: {
-      labTitle: 'BMIR AI रिसर्च इंटेलिजेंस प्लेटफॉर्म',
+      labTitle: 'भारत मल्टीसेक्टर इनोवेशन एंड रिसर्च AI रिसर्च इंटेलिजेंस प्लेटफॉर्म',
       labSubtitle: 'उद्यम-स्तरीय बहु-मॉडल अनुसंधान एवं नवाचार कार्यक्षेत्र',
       dashboard: 'डैशबोर्ड अवलोकन',
       assistant: 'AI अनुसंधान सहायक',

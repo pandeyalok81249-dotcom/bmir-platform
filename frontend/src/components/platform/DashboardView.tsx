@@ -85,7 +85,7 @@ export default function DashboardView() {
     return (
       <div className="py-24 text-center text-gray-400 text-xs flex flex-col items-center justify-center space-y-3">
         <div className="w-8 h-8 border-2 border-[#19C7D9] border-t-transparent rounded-full animate-spin" />
-        <span>Connecting to BMIR Database & Computing Verified Metrics...</span>
+        <span>Connecting to Research Database & Computing Verified Metrics...</span>
       </div>
     );
   }
@@ -160,7 +160,7 @@ export default function DashboardView() {
           <div className="flex items-center space-x-2">
             <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-blue-500/20 text-[#19C7D9] border border-blue-500/30 flex items-center space-x-1">
               <Sparkles className="w-3 h-3" />
-              <span>BMIR AI Research Intelligence Workspace</span>
+              <span>Bharat Multisector Innovation & Research AI Workspace</span>
             </span>
           </div>
 
@@ -252,7 +252,7 @@ export default function DashboardView() {
             </div>
             <div className="text-xs font-bold text-gray-200 mt-0.5">Total Innovations</div>
             <div className="text-[11px] text-gray-400">
-              {totalInnovations > 0 ? 'Documented in BMIR Registry' : 'No innovation records'}
+              {totalInnovations > 0 ? 'Documented in Official Registry' : 'No innovation records'}
             </div>
           </div>
 

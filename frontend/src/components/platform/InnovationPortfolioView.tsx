@@ -117,7 +117,7 @@ export default function InnovationPortfolioView() {
             <span>Institutional Registry</span>
           </div>
           <h1 className="text-2xl sm:text-3xl font-extrabold text-white font-heading">
-            BMIR Innovation Portfolio
+            Bharat Multisector Innovation & Research Portfolio
           </h1>
           <p className="text-xs text-gray-400 mt-1 max-w-2xl">
             Complete database of multidisciplinary engineering initiatives. Each record maintains an

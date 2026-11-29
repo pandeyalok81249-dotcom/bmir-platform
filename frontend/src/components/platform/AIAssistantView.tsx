@@ -22,7 +22,7 @@ export default function AIAssistantView() {
       id: 'welcome',
       role: 'assistant',
       content:
-        'Greetings. I am the BMIR AI Research Intelligence Assistant. I provide rigorous scientific analysis, thermodynamic and mechanical feasibility checks, and citations grounded in empirical research. How can I assist your investigation today?',
+        'Greetings. I am the AI Research Intelligence Assistant for Bharat Multisector Innovation & Research. I provide rigorous scientific analysis, thermodynamic and mechanical feasibility checks, and citations grounded in empirical research. How can I assist your investigation today?',
       provider: 'bmir_scientific_engine',
       model: 'bmir-scientific-v2',
     },
@@ -78,7 +78,7 @@ export default function AIAssistantView() {
     try {
       const res = await bmirApi.exportDocument(
         'technical_report',
-        'BMIR AI Research Intelligence Brief',
+        'Bharat Multisector Innovation & Research AI Brief',
         'Multidisciplinary Engineering',
         'Formalized technical synthesis of AI research assistant session.',
         { transcript_excerpt: msgContent.slice(0, 500) }
@@ -114,7 +114,7 @@ export default function AIAssistantView() {
             <option value="gemini">Google Gemini 1.5 Pro</option>
             <option value="openai">OpenAI GPT-4o</option>
             <option value="anthropic">Anthropic Claude 3.5 Sonnet</option>
-            <option value="local_scientific">BMIR Scientific Engine (Zero-Config)</option>
+            <option value="local_scientific">Scientific Engine (Zero-Config)</option>
           </select>
         </div>
       </div>
@@ -212,7 +212,7 @@ export default function AIAssistantView() {
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
           <div className="bg-[#0D1829] border border-[#1E3352] rounded-3xl max-w-2xl w-full p-6 space-y-4 max-h-[80vh] overflow-y-auto">
             <div className="flex justify-between items-center border-b border-[#1E3352] pb-3">
-              <h3 className="text-base font-bold text-white font-heading">Formatted BMIR Research Proposal Export</h3>
+              <h3 className="text-base font-bold text-white font-heading">Formatted Research Proposal Export</h3>
               <button onClick={() => setExportedDoc(null)} className="text-gray-400 hover:text-white text-xs">
                 Close
               </button>

@@ -177,7 +177,7 @@ export default function InnovationDiscoveryView() {
               </p>
             </div>
             <button
-              onClick={() => alert('Project draft created and saved in BMIR project register.')}
+              onClick={() => alert('Project draft created and saved in active project register.')}
               className="px-6 py-3 rounded-xl bg-gradient-to-r from-[#2878FF] to-[#19C7D9] text-white font-bold text-xs shadow-md shrink-0"
             >
               Convert to Active Project

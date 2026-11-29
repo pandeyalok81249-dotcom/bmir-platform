@@ -101,8 +101,8 @@ export default function ResearchDomainsSection() {
           </h2>
           <p className="text-sm text-gray-400">
             {lang === 'hi'
-              ? '11 प्रमुख तकनीकी क्षेत्र जहां BMIR अनुसंधान एवं प्रोटोटाइप विकास संचालित करता है।'
-              : 'Eleven core engineering and research divisions where BMIR actively conducts investigations and prototype development.'}
+              ? '11 प्रमुख तकनीकी क्षेत्र जहां भारत मल्टीसेक्टर इनोवेशन एंड रिसर्च अनुसंधान एवं प्रोटोटाइप विकास संचालित करता है।'
+              : 'Eleven core engineering and research divisions where Bharat Multisector Innovation & Research actively conducts investigations and prototype development.'}
           </p>
         </div>
 

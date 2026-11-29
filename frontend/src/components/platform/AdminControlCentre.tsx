@@ -124,7 +124,7 @@ export default function AdminControlCentre() {
                         {u.role}
                       </span>
                     </td>
-                    <td className="py-3 px-4">{u.organization || 'BMIR'}</td>
+                    <td className="py-3 px-4">{u.organization || 'Bharat Multisector Innovation & Research'}</td>
                     <td className="py-3 px-4">
                       <span className="text-emerald-400 font-semibold">Active</span>
                     </td>

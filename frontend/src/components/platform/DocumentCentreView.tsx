@@ -118,7 +118,7 @@ export default function DocumentCentreView() {
               </div>
 
               <div className="pt-3 border-t border-[#1E3352] flex items-center justify-between text-[11px] text-gray-400">
-                <span>Authors: <strong className="text-gray-300">{doc.authors || 'BMIR'}</strong></span>
+                <span>Authors: <strong className="text-gray-300">{doc.authors || 'Bharat Multisector Innovation & Research'}</strong></span>
                 <span className="text-[#19C7D9] font-semibold flex items-center space-x-1">
                   <span>View Content</span>
                   <ExternalLink className="w-3 h-3" />

@@ -100,8 +100,8 @@ export default function CollaborationPortal() {
               </h3>
               <p className="text-sm text-gray-300 max-w-xl mx-auto">
                 {lang === 'hi'
-                  ? 'आपका प्रस्ताव BMIR समीक्षा समिति को अग्रेषित कर दिया गया है। आपका संदर्भ कोड नीचे दिया गया है:'
-                  : 'Your proposal has been routed to the BMIR Research Coordination Committee. Keep your reference code for all communications:'}
+                  ? 'आपका प्रस्ताव भारत मल्टीसेक्टर इनोवेशन एंड रिसर्च समीक्षा समिति को अग्रेषित कर दिया गया है। आपका संदर्भ कोड नीचे दिया गया है:'
+                  : 'Your proposal has been routed to the Bharat Multisector Innovation & Research Coordination Committee. Keep your reference code for all communications:'}
               </p>
               <div className="inline-block px-6 py-3 rounded-xl bg-[#071426] border border-[#19C7D9]/40 text-[#19C7D9] font-mono text-xl font-bold">
                 {submittedNumber}

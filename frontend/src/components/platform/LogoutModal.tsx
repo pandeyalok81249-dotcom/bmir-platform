@@ -24,7 +24,7 @@ export default function LogoutModal() {
         </div>
 
         <div className="space-y-1.5">
-          <h3 className="text-lg font-bold font-heading text-white">Sign Out of BMIR Workspace?</h3>
+          <h3 className="text-lg font-bold font-heading text-white">Sign Out of Research Workspace?</h3>
           <p className="text-xs text-gray-400 leading-relaxed">
             Your server session will be terminated and credentials securely invalidated. Any ongoing unsaved
             simulations or chat drafts will be saved to your local project ledger.

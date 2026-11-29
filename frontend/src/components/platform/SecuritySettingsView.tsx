@@ -49,7 +49,7 @@ export default function SecuritySettingsView() {
           </h1>
           <p className="text-xs text-gray-400 mt-1 max-w-2xl">
             Configure secure AI provider integrations, review RBAC role permissions, and enforce data
-            integrity verification protocols for BMIR research assets.
+            integrity verification protocols for research assets.
           </p>
         </div>
       </div>
@@ -120,12 +120,12 @@ export default function SecuritySettingsView() {
         <div className="flex items-center space-x-2">
           <ShieldCheck className="w-5 h-5 text-emerald-400" />
           <h3 className="text-sm font-bold text-white font-heading">
-            Strict BMIR Data Verification Standards
+            Strict Data Verification Standards
           </h3>
         </div>
 
         <p className="text-xs text-gray-400 leading-relaxed">
-          In adherence to BMIR intellectual property and research integrity guidelines, all data presented
+          In adherence to Bharat Multisector Innovation & Research intellectual property and research integrity guidelines, all data presented
           on public surfaces or certified in technical reports is classified into five strict levels:
         </p>
 

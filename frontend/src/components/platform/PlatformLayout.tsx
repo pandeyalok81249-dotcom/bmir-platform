@@ -213,13 +213,10 @@ export default function PlatformLayout({ children }: PlatformLayoutProps) {
               <span className="font-heading">B</span>
             </div>
             <div className="hidden sm:block">
-              <div className="text-sm font-bold text-white font-heading tracking-wide flex items-center space-x-1.5">
-                <span>BMIR</span>
-                <span className="text-[10px] px-1.5 py-0.2 rounded bg-blue-500/20 text-[#19C7D9] border border-blue-500/30">
-                  2.0
-                </span>
+              <div className="text-sm font-bold text-white font-heading tracking-wide">
+                Bharat Multisector Innovation & Research
               </div>
-              <div className="text-[10px] text-gray-400">Bharat Multisector Innovation & Research</div>
+              <div className="text-[10px] text-cyan-400">AI Research Intelligence Workspace</div>
             </div>
           </div>
         </div>
@@ -446,7 +443,7 @@ export default function PlatformLayout({ children }: PlatformLayoutProps) {
                   <span>Public Portal</span>
                 </button>
                 <div className="text-[10px] text-gray-500 text-center">
-                  © 2026 BMIR · All Rights Reserved
+                  © 2026 Bharat Multisector Innovation & Research · All Rights Reserved
                 </div>
               </div>
             ) : (
@@ -474,7 +471,7 @@ export default function PlatformLayout({ children }: PlatformLayoutProps) {
             <div className="flex items-center justify-between border-b border-[#1E3352] pb-3">
               <div className="flex items-center space-x-2 text-xs text-[#19C7D9] font-bold uppercase">
                 <Search className="w-4 h-4" />
-                <span>Search BMIR Knowledge & Records</span>
+                <span>Search Bharat Multisector Innovation & Research Knowledge & Records</span>
               </div>
               <button
                 onClick={() => setIsSearchOpen(false)}

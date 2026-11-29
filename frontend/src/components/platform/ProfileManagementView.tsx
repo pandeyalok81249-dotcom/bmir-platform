@@ -27,10 +27,10 @@ export default function ProfileManagementView() {
   const { user, setUser, theme, toggleTheme, setActiveView } = useApp();
   const [fullName, setFullName] = useState(user?.full_name || 'Binod Pandey');
   const [designation, setDesignation] = useState(user?.designation || 'Founder & Independent Inventor');
-  const [organization, setOrganization] = useState(user?.organization || 'Bharat Multisector Innovation & Research (BMIR)');
+  const [organization, setOrganization] = useState(user?.organization || 'Bharat Multisector Innovation & Research');
   const [bio, setBio] = useState(
     user?.bio ||
-      'Independent inventor and founder of Bharat Multisector Innovation & Research (BMIR). Leading multidisciplinary engineering investigations across smart agriculture, clean hydrogen containment, and community acoustic diagnostic instruments.'
+      'Independent inventor and founder of Bharat Multisector Innovation & Research. Leading multidisciplinary engineering investigations across smart agriculture, clean hydrogen containment, and community acoustic diagnostic instruments.'
   );
   const [phone, setPhone] = useState(user?.phone || '+91 8340 328914');
   const [researchInterests, setResearchInterests] = useState(

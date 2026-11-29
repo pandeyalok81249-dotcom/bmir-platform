@@ -43,13 +43,12 @@ export default function Header() {
           </div>
           <div>
             <div className="flex items-center space-x-2">
-              <span className="text-xl font-bold tracking-tight text-white font-heading">BMIR</span>
-              <span className="px-1.5 py-0.5 text-[10px] uppercase font-bold tracking-widest bg-blue-500/20 text-[#19C7D9] border border-[#19C7D9]/30 rounded">
-                2.0
+              <span className="text-base sm:text-lg font-bold tracking-tight text-white font-heading">
+                {lang === 'hi' ? 'भारत मल्टीसेक्टर इनोवेशन एंड रिसर्च' : 'Bharat Multisector Innovation & Research'}
               </span>
             </div>
-            <div className="text-[11px] text-gray-400 font-medium tracking-wide hidden sm:block">
-              {lang === 'hi' ? 'भारत मल्टीसेक्टर इनोवेशन एंड रिसर्च' : 'Bharat Multisector Innovation & Research'}
+            <div className="text-[11px] text-cyan-400 font-medium tracking-wide hidden sm:block">
+              {lang === 'hi' ? 'वैज्ञानिक अन्वेषण एवं बहुविषयक नवाचार पहल' : 'Multidisciplinary Scientific Exploration & Innovation'}
             </div>
           </div>
         </div>

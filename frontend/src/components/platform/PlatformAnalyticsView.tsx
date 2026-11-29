@@ -70,7 +70,7 @@ export default function PlatformAnalyticsView() {
             <span>Telemetry & Intelligence</span>
           </div>
           <h1 className="text-2xl sm:text-3xl font-extrabold text-white font-heading">
-            BMIR Research Analytics
+            Research Portfolio Analytics
           </h1>
           <p className="text-xs text-gray-400 mt-1 max-w-2xl">
             Live database analytics charting innovation distribution, verification levels, and stage

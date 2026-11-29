@@ -346,7 +346,7 @@ export const bmirApi = {
         full_name: 'Binod Pandey',
         role: 'founder',
         email: 'binod.pandey@bmirresearch.in',
-        organization: 'Bharat Multisector Innovation & Research (BMIR)',
+        organization: 'Bharat Multisector Innovation & Research',
       },
     };
   },

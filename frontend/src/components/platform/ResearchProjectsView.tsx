@@ -46,7 +46,7 @@ export default function ResearchProjectsView() {
             <span>Active Initiatives</span>
           </div>
           <h1 className="text-2xl sm:text-3xl font-extrabold text-white font-heading">
-            BMIR Research Projects
+            Multisector Research Projects
           </h1>
           <p className="text-xs text-gray-400 mt-1 max-w-2xl">
             Multidisciplinary R&D programmes undergoing laboratory characterization, field trials, and
