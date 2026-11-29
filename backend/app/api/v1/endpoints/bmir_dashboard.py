@@ -20,6 +20,20 @@ from app.models.bmir import (
 router = APIRouter(prefix="/bmir/dashboard", tags=["bmir-dashboard"])
 
 
+@router.get("/seed-data")
+async def trigger_seed_database(db: AsyncSession = Depends(get_db)):
+    try:
+        from app.db_init_and_seed import init_and_seed
+        await init_and_seed()
+        inv_count = (await db.execute(select(func.count(Innovation.id)))).scalar() or 0
+        return {
+            "status": "success",
+            "message": f"Database verified and seeded. Total innovations count: {inv_count}"
+        }
+    except Exception as e:
+        return {"status": "error", "detail": str(e)}
+
+
 @router.get("/stats")
 async def get_dashboard_statistics(
     db: AsyncSession = Depends(get_db),
