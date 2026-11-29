@@ -1,0 +1,15 @@
+# Robots.txt for Bharat Multisector Innovation & Research (BMIR)
+# Official Website: https://bmirresearch.in
+
+User-agent: *
+Allow: /
+Disallow: /api/
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Googlebot-Image
+Allow: /assets/
+
+Host: https://bmirresearch.in
+Sitemap: https://bmirresearch.in/sitemap.xml
