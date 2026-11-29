@@ -23,6 +23,15 @@ async def lifespan(app: FastAPI):
     async with engine.begin() as conn:
         await conn.run_sync(Base.metadata.create_all)
     logger.info("Application database schema verified and initialized.")
+
+    # Automatically ensure authentic BMIR seed data is populated
+    try:
+        from app.db_init_and_seed import init_and_seed
+        await init_and_seed()
+        logger.info("BMIR authentic database telemetry verified and seeded.")
+    except Exception as e:
+        logger.error(f"Database auto-seed check note: {e}")
+
     yield
     await engine.dispose()
     logger.info("Application database connections disposed.")
@@ -41,7 +50,14 @@ app = FastAPI(
 # CORS Configuration
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=settings.BACKEND_CORS_ORIGINS,
+    allow_origins=[
+        "*",
+        "https://bmir-platform-six.vercel.app",
+        "https://bmirresearch.in",
+        "https://www.bmirresearch.in",
+        "http://localhost:3000",
+        "http://127.0.0.1:3000",
+    ],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],

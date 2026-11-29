@@ -112,12 +112,22 @@ async def init_and_seed():
         innov_check = await session.execute(select(Innovation).limit(1))
         if not innov_check.scalar_one_or_none():
             print("Seeding authentic 27 BMIR Innovations...")
-            raw_data_file = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "bmir_data_array.js")
-            if not os.path.exists(raw_data_file):
-                raw_data_file = "bmir_data_array.js"
+            possible_paths = [
+                os.path.join(os.path.dirname(os.path.abspath(__file__)), "bmir_data_array.js"),
+                os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "bmir_data_array.js"),
+                os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "bmir_data_array.js"),
+                "bmir_data_array.js",
+                "app/bmir_data_array.js",
+                "backend/app/bmir_data_array.js"
+            ]
+            raw_data_file = None
+            for p in possible_paths:
+                if os.path.exists(p):
+                    raw_data_file = p
+                    break
 
             innovations_list = []
-            if os.path.exists(raw_data_file):
+            if raw_data_file and os.path.exists(raw_data_file):
                 with open(raw_data_file, "r", encoding="utf-8") as f:
                     raw_items = ast.literal_eval(f.read())
             else:
