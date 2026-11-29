@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import './globals.css';
 import { AppProvider } from '@/lib/context';
-import AuthModal from '@/components/platform/AuthModal';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://bmirresearch.in'),
@@ -142,7 +141,6 @@ export default function RootLayout({
       <body className="bg-[#080F1C] text-gray-100 min-h-screen antialiased selection:bg-[#2878FF] selection:text-white">
         <AppProvider>
           {children}
-          <AuthModal />
         </AppProvider>
       </body>
     </html>

@@ -25,12 +25,26 @@ interface AppContextType {
   setActiveView: (view: string) => void;
 }
 
+const DEFAULT_OFFICIAL_FOUNDER: User = {
+  id: 'binod-pandey-founder',
+  email: 'binod.pandey@bmirresearch.in',
+  full_name: 'Binod Pandey',
+  role: 'founder',
+  designation: 'Founder & Independent Inventor',
+  organization: 'Bharat Multisector Innovation & Research (BMIR)',
+  bio: 'Independent inventor and founder of Bharat Multisector Innovation & Research (BMIR). Leading multidisciplinary engineering investigations across smart agriculture, clean hydrogen containment, and community acoustic diagnostic instruments.',
+  phone: '+91 8340 328914',
+  research_interests: 'Smart Farming Automation, Composite Hydrogen Storage, Acoustic Medical Biomarkers, Wetland Mechatronics',
+  email_verified: true,
+  mfa_enabled: false,
+};
+
 const AppContext = createContext<AppContextType | undefined>(undefined);
 
 export function AppProvider({ children }: { children: React.ReactNode }) {
   const [lang, setLangState] = useState<Language>('en');
   const [theme, setThemeState] = useState<'dark' | 'light'>('dark');
-  const [user, setUserState] = useState<User | null>(null);
+  const [user, setUserState] = useState<User | null>(DEFAULT_OFFICIAL_FOUNDER);
   const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
   const [logoutModalOpen, setLogoutModalOpen] = useState(false);
   const [activeView, setActiveView] = useState<string>('public'); // 'public' | 'dashboard' | 'assistant' | 'multimodel' etc.
@@ -105,12 +119,10 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   };
 
   const logout = () => {
-    setLogoutModalOpen(true);
+    setActiveView('public');
   };
 
   const confirmLogout = async () => {
-    await bmirApi.serverLogout();
-    setUser(null);
     setLogoutModalOpen(false);
     setActiveView('public');
   };

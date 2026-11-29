@@ -79,49 +79,27 @@ export default function Header() {
             <span>{lang === 'en' ? 'हिंदी' : 'English'}</span>
           </button>
 
-          {/* AI Lab Access Button */}
+          {/* AI Lab Access Button - Direct Open Access */}
           <button
-            onClick={() => {
-              if (user) {
-                setActiveView('dashboard');
-              } else {
-                setIsAuthModalOpen(true);
-              }
-            }}
+            onClick={() => setActiveView('dashboard')}
             className="flex items-center space-x-2 px-4 py-2 rounded-lg bg-gradient-to-r from-[#2878FF] to-[#19C7D9] hover:opacity-95 text-white font-semibold text-xs tracking-wide shadow-md shadow-blue-500/25 transition-all"
           >
             <Sparkles className="w-3.5 h-3.5 text-white animate-pulse" />
             <span>{t.hero.enterLab}</span>
           </button>
 
-          {/* User Auth Info */}
-          {user ? (
-            <div className="flex items-center space-x-2 pl-2 border-l border-[#1E3352]">
-              <button
-                onClick={() => setActiveView('dashboard')}
-                className="flex items-center space-x-2 text-xs font-semibold text-gray-200 bg-[#102A43] hover:bg-[#1E3352] px-3 py-1.5 rounded-lg border border-[#1E3352]"
-              >
-                <Shield className="w-3.5 h-3.5 text-[#19C7D9]" />
-                <span className="max-w-[100px] truncate">{user.full_name}</span>
-                <span className="text-[10px] text-blue-400 capitalize">({user.role.replace('_', ' ')})</span>
-              </button>
-              <button
-                onClick={logout}
-                className="p-1.5 text-gray-400 hover:text-red-400 rounded-lg hover:bg-[#102A43]"
-                title="Sign Out"
-              >
-                <LogOut className="w-4 h-4" />
-              </button>
-            </div>
-          ) : (
+          {/* Institutional Open Access Badge for Government & Reviewers */}
+          <div className="flex items-center space-x-2 pl-2 border-l border-[#1E3352]">
             <button
-              onClick={() => setIsAuthModalOpen(true)}
-              className="flex items-center space-x-1.5 px-3 py-1.5 text-xs font-semibold text-gray-300 hover:text-white hover:bg-[#102A43] rounded-lg transition-colors"
+              onClick={() => setActiveView('dashboard')}
+              className="flex items-center space-x-2 text-xs font-semibold text-gray-200 bg-[#102A43] hover:bg-[#1E3352] px-3 py-1.5 rounded-lg border border-[#1E3352]"
+              title="Official Institutional Access"
             >
-              <User className="w-3.5 h-3.5" />
-              <span>{t.nav.signIn}</span>
+              <Shield className="w-3.5 h-3.5 text-[#19C7D9]" />
+              <span className="font-bold">{user?.full_name || 'Binod Pandey'}</span>
+              <span className="text-[10px] text-emerald-400 font-semibold">(Verified Founder)</span>
             </button>
-          )}
+          </div>
         </div>
 
         {/* Mobile menu button */}
@@ -159,34 +137,12 @@ export default function Header() {
             <button
               onClick={() => {
                 setMobileMenuOpen(false);
-                if (user) {
-                  setActiveView('dashboard');
-                } else {
-                  setIsAuthModalOpen(true);
-                }
+                setActiveView('dashboard');
               }}
               className="w-full py-2.5 rounded-lg bg-gradient-to-r from-[#2878FF] to-[#19C7D9] text-white font-semibold text-center text-sm shadow"
             >
               {t.hero.enterLab}
             </button>
-            {user ? (
-              <button
-                onClick={logout}
-                className="w-full py-2 text-center text-xs text-red-400 font-medium"
-              >
-                {t.nav.signOut} ({user.full_name})
-              </button>
-            ) : (
-              <button
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  setIsAuthModalOpen(true);
-                }}
-                className="w-full py-2 text-center text-xs text-gray-300 font-medium"
-              >
-                {t.nav.signIn}
-              </button>
-            )}
           </div>
         </div>
       )}

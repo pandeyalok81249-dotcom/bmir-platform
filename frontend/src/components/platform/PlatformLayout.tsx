@@ -40,7 +40,6 @@ import {
   Sun,
   Moon,
 } from 'lucide-react';
-import LogoutModal from '@/components/platform/LogoutModal';
 
 interface NavItem {
   id: string;
@@ -347,11 +346,11 @@ export default function PlatformLayout({ children }: PlatformLayoutProps) {
             </div>
 
             <button
-              onClick={logout}
-              title="Sign Out"
-              className="p-1.5 rounded-lg text-gray-400 hover:text-red-400 transition-colors ml-1"
+              onClick={() => setActiveView('public')}
+              title="Return to Public Portal"
+              className="p-1.5 rounded-lg text-gray-400 hover:text-[#19C7D9] transition-colors ml-1"
             >
-              <LogOut className="w-3.5 h-3.5" />
+              <ArrowLeft className="w-3.5 h-3.5" />
             </button>
           </div>
         </div>
@@ -544,8 +543,6 @@ export default function PlatformLayout({ children }: PlatformLayoutProps) {
           </div>
         </div>
       )}
-      {/* Logout Confirmation Modal */}
-      <LogoutModal />
     </div>
   );
 }

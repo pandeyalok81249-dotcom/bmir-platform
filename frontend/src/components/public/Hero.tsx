@@ -43,13 +43,7 @@ export default function Hero() {
           {/* Action CTAs */}
           <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
             <button
-              onClick={() => {
-                if (user) {
-                  setActiveView('dashboard');
-                } else {
-                  setIsAuthModalOpen(true);
-                }
-              }}
+              onClick={() => setActiveView('dashboard')}
               className="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-gradient-to-r from-[#2878FF] to-[#19C7D9] hover:opacity-95 text-white font-bold text-sm tracking-wide shadow-lg shadow-blue-500/25 flex items-center justify-center space-x-2.5 transition-all transform hover:-translate-y-0.5"
             >
               <Sparkles className="w-4 h-4 text-white" />
