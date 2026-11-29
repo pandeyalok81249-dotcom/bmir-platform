@@ -1,5 +1,7 @@
 /** @type {import('next').NextConfig} */
-const backendUrl = process.env.BACKEND_API_URL || 'https://bmir-backend.onrender.com';
+const backendUrl =
+  process.env.BACKEND_API_URL ||
+  (process.env.VERCEL ? 'https://bmir-backend.onrender.com' : 'http://127.0.0.1:8000');
 
 const nextConfig = {
   reactStrictMode: true,
