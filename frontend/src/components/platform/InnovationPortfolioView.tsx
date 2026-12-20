@@ -197,18 +197,40 @@ export default function InnovationPortfolioView() {
               className="bg-[#0D1829] border border-[#1E3352] hover:border-[#2878FF]/60 rounded-2xl p-5 flex flex-col justify-between space-y-4 cursor-pointer transition-all hover:shadow-lg group"
             >
               <div className="space-y-3">
-                <div className="flex items-center justify-between">
+                <div className="flex items-center justify-between gap-2">
                   <span className="font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-[#102A43] text-gray-300">
                     {inv.project_code}
                   </span>
-                  <VerificationBadge status={inv.verification_status} />
+                  <div className="flex items-center space-x-1.5">
+                    {inv.draft_revision && (
+                      <span className="px-2 py-0.5 rounded-full text-[9px] font-bold uppercase bg-amber-500/20 text-amber-300 border border-amber-500/35">
+                        Saved Draft
+                      </span>
+                    )}
+                    <VerificationBadge status={inv.verification_status} />
+                  </div>
                 </div>
+
+                {inv.visual_url && (
+                  <div className="relative rounded-xl overflow-hidden border border-[#1E3352] bg-[#071426] aspect-[16/9]">
+                    <img
+                      src={inv.visual_url}
+                      alt={`${inv.title} conceptual visual`}
+                      className="w-full h-full object-cover opacity-90 group-hover:scale-105 transition-transform duration-500"
+                    />
+                  </div>
+                )}
 
                 <div>
                   <div className="text-[11px] text-[#19C7D9] font-medium">{inv.domain}</div>
                   <h3 className="text-sm font-bold text-white group-hover:text-[#2878FF] transition-colors line-clamp-2">
                     {inv.title}
                   </h3>
+                  {inv.research_domain && (
+                    <div className="text-[10px] text-gray-400 mt-0.5 line-clamp-1">
+                      {inv.research_domain}
+                    </div>
+                  )}
                 </div>
 
                 <p className="text-xs text-gray-400 line-clamp-3 leading-relaxed">

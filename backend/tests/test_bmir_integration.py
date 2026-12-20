@@ -239,3 +239,101 @@ def test_admin_only_innovation_edit_and_persistence():
         json={"future_development": orig["future_development"]},
     )
 
+
+def test_bhavishya_nirman_dossier_and_cms_workflow():
+    import uuid
+
+    # 1. Verify BHAVISHYA NIRMAN public dossier
+    res = client.get("/api/v1/bmir/innovations/BMIR-EDU-027")
+    assert res.status_code == 200
+    bn = res.json()
+    assert bn["title"] == "BHAVISHYA NIRMAN"
+    assert bn["domain"] == "Education & Skill Development"
+    assert bn["research_domain"] == "Education, Artificial Intelligence, Robotics, DeepTech and Entrepreneurship"
+    assert bn["development_stage"] == "Concept"
+    assert bn["verification_status"] == "Draft"
+    assert bn["patent_status"] == "Not yet verified"
+    assert bn["patent_application_no"] is None
+    assert bn["prototype_status"] == "Educational framework concept; implementation and validation pending."
+    assert len(bn["key_features"]) == 12
+    assert "multidisciplinary Skill Studios" in bn["summary"]
+    assert bn["visual_url"] == "/assets/bhavishya_nirman_concept.png"
+    # Public visitors must never see draft/history internals
+    assert bn["draft_revision"] is None
+    assert bn["version_history"] == []
+
+    # 2. Verify regular viewer cannot edit, upload media, or restore versions (403)
+    viewer_email = f"viewer_{uuid.uuid4().hex[:8]}@example.com"
+    reg = client.post(
+        "/api/v1/bmir/auth/register",
+        json={"email": viewer_email, "password": "Viewer@2026!", "full_name": "Public Reviewer"},
+    )
+    assert reg.status_code == 200
+    viewer_token = reg.json()["access_token"]
+
+    assert client.put(
+        "/api/v1/bmir/innovations/BMIR-EDU-027",
+        headers={"Authorization": f"Bearer {viewer_token}"},
+        json={"summary": "Forbidden edit"},
+    ).status_code == 403
+
+    # 3. Admin Draft -> Publish -> Version Restore -> Media Upload/Serve/Delete workflow
+    admin_token = client.post(
+        "/api/v1/bmir/auth/login",
+        json={"email": "admin@bmirresearch.in", "password": "Bmir@2026!Enterprise"},
+    ).json()["access_token"]
+    admin_headers = {"Authorization": f"Bearer {admin_token}"}
+
+    # 3a. Save Draft does NOT alter live published summary
+    orig_summary = bn["summary"]
+    draft_res = client.put(
+        "/api/v1/bmir/innovations/BMIR-EDU-027",
+        headers=admin_headers,
+        json={"save_mode": "draft", "summary": "Staged draft summary preview"},
+    )
+    assert draft_res.status_code == 200
+    assert draft_res.json()["innovation"]["draft_revision"]["data"]["summary"] == "Staged draft summary preview"
+    assert client.get("/api/v1/bmir/innovations/BMIR-EDU-027").json()["summary"] == orig_summary
+
+    # 3b. Publish creates a snapshot of orig_summary and updates live summary
+    pub_res = client.put(
+        "/api/v1/bmir/innovations/BMIR-EDU-027",
+        headers=admin_headers,
+        json={"save_mode": "publish", "summary": "Published updated summary", "version_note": "Test update"},
+    )
+    assert pub_res.status_code == 200
+    pub_inv = pub_res.json()["innovation"]
+    assert pub_inv["summary"] == "Published updated summary"
+    assert pub_inv["draft_revision"] is None
+    assert len(pub_inv["version_history"]) >= 1
+    prior_vid = pub_inv["version_history"][-1]["version_id"]
+
+    # 3c. Restore previous version recovers orig_summary
+    rest_res = client.post(
+        f"/api/v1/bmir/innovations/BMIR-EDU-027/restore/{prior_vid}",
+        headers=admin_headers,
+    )
+    assert rest_res.status_code == 200
+    assert rest_res.json()["innovation"]["summary"] == orig_summary
+
+    # 3d. Upload image/document attachment and serve cleanly
+    fake_png = b"\x89PNG\r\n\x1a\n" + b"\x00" * 32
+    up_res = client.post(
+        "/api/v1/bmir/innovations/BMIR-EDU-027/media",
+        headers=admin_headers,
+        files={"file": ("concept_test.png", fake_png, "image/png")},
+        data={"caption": "Test visual", "set_as_cover": "false"},
+    )
+    assert up_res.status_code == 200
+    att = up_res.json()["attachment"]
+    serve_res = client.get(att["url"])
+    assert serve_res.status_code == 200
+    assert serve_res.content == fake_png
+
+    # Clean up test attachment
+    del_res = client.delete(
+        f"/api/v1/bmir/innovations/BMIR-EDU-027/media/{att['id']}",
+        headers=admin_headers,
+    )
+    assert del_res.status_code == 200
+

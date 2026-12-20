@@ -52,7 +52,10 @@ export const bmirApi = {
     return await res.json();
   },
 
-  async updateInnovation(id: string, payload: Partial<Innovation>): Promise<{ message: string; id: string; innovation: Innovation }> {
+  async updateInnovation(
+    id: string,
+    payload: Partial<Innovation> & { save_mode?: 'draft' | 'publish'; version_note?: string }
+  ): Promise<{ message: string; id: string; save_mode?: string; innovation: Innovation }> {
     const res = await fetch(`${API_BASE}/innovations/${encodeURIComponent(id)}`, {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json', ...getAuthHeader() },
@@ -61,6 +64,65 @@ export const bmirApi = {
     if (!res.ok) {
       const err = await res.json().catch(() => ({}));
       throw new Error(err.error?.message || err.detail || `Failed to save innovation changes (${res.status})`);
+    }
+    return await res.json();
+  },
+
+  async restoreInnovationVersion(
+    id: string,
+    versionId: string
+  ): Promise<{ message: string; innovation: Innovation }> {
+    const res = await fetch(
+      `${API_BASE}/innovations/${encodeURIComponent(id)}/restore/${encodeURIComponent(versionId)}`,
+      {
+        method: 'POST',
+        headers: getAuthHeader(),
+      }
+    );
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({}));
+      throw new Error(err.error?.message || err.detail || `Version restore failed (${res.status})`);
+    }
+    return await res.json();
+  },
+
+  async uploadInnovationMedia(
+    id: string,
+    file: File,
+    caption = '',
+    setAsCover = false
+  ): Promise<{ message: string; attachment: any; innovation: Innovation }> {
+    const form = new FormData();
+    form.append('file', file);
+    form.append('caption', caption);
+    form.append('set_as_cover', setAsCover ? 'true' : 'false');
+
+    const res = await fetch(`${API_BASE}/innovations/${encodeURIComponent(id)}/media`, {
+      method: 'POST',
+      headers: getAuthHeader(),
+      body: form,
+    });
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({}));
+      throw new Error(err.error?.message || err.detail || `Media upload failed (${res.status})`);
+    }
+    return await res.json();
+  },
+
+  async deleteInnovationMedia(
+    id: string,
+    fileId: string
+  ): Promise<{ message: string; innovation: Innovation }> {
+    const res = await fetch(
+      `${API_BASE}/innovations/${encodeURIComponent(id)}/media/${encodeURIComponent(fileId)}`,
+      {
+        method: 'DELETE',
+        headers: getAuthHeader(),
+      }
+    );
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({}));
+      throw new Error(err.error?.message || err.detail || `Media deletion failed (${res.status})`);
     }
     return await res.json();
   },
@@ -361,7 +423,7 @@ export const bmirApi = {
         { domain: 'Defence', count: 2 },
         { domain: 'Governance', count: 2 },
         { domain: 'Rural development', count: 1 },
-        { domain: 'Education', count: 1 },
+        { domain: 'Education & Skill Development', count: 1 },
         { domain: 'Export', count: 1 },
         { domain: 'Research', count: 1 },
         { domain: 'Urban safety', count: 1 },

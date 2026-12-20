@@ -65,7 +65,7 @@ export default function InnovationPortfolio() {
     'Energy',
     'Research',
     'Rural development',
-    'Education',
+    'Education & Skill Development',
   ];
 
   const stages = [
@@ -194,10 +194,30 @@ export default function InnovationPortfolio() {
                       <span className="text-[11px] font-mono text-gray-400">{inv.project_code}</span>
                     </div>
 
+                    {/* Optional Conceptual Illustration Thumbnail */}
+                    {inv.visual_url && (
+                      <div className="relative rounded-xl overflow-hidden border border-[#1E3352] bg-[#071426] aspect-[16/9]">
+                        <img
+                          src={inv.visual_url}
+                          alt={`${inv.title} conceptual framework visualization`}
+                          className="w-full h-full object-cover opacity-90 group-hover:scale-105 transition-transform duration-500"
+                        />
+                        <div className="absolute bottom-2 left-2 px-2 py-0.5 rounded bg-[#071426]/85 backdrop-blur-sm border border-[#1E3352] text-[10px] font-semibold text-[#19C7D9]">
+                          Conceptual Framework Visual
+                        </div>
+                      </div>
+                    )}
+
                     {/* Title */}
                     <h3 className="text-lg font-bold text-white group-hover:text-[#19C7D9] transition-colors font-heading">
-                      {lang === 'hi' && inv.title_hi ? inv.title_hi : inv.title}
+                      {inv.title}
                     </h3>
+
+                    {inv.research_domain && (
+                      <div className="text-[10px] text-[#19C7D9]/90 font-medium leading-snug">
+                        {inv.research_domain}
+                      </div>
+                    )}
 
                     {/* Summary */}
                     <p className="text-xs text-gray-300 line-clamp-3 leading-relaxed">

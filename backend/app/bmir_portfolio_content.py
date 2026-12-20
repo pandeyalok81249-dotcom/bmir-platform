@@ -1637,59 +1637,106 @@ INNOVATION_CONTENT_V2: Dict[str, Dict[str, Any]] = {
     },
     "BMIR-EDU-027": {
         "title": "BHAVISHYA NIRMAN",
-        "domain": "Education",
+        "domain": "Education & Skill Development",
         "development_stage": "Concept",
         "verification_status": "Draft",
-        "patent_status": "No verified filing",
-        "prototype_status": "Research concept formulation; prototype not independently verified.",
+        "patent_status": "Not yet verified",
+        "prototype_status": "Educational framework concept; implementation and validation pending.",
         "summary": (
-            "BHAVISHYA NIRMAN is a foundational educational innovation concept seeking transformative, curiosity-driven learning pathways for children "
-            "in semi-urban and rural environments. Moving beyond rote memorization, the initiative conceptualizes hands-on scientific reasoning modules, "
-            "regional-language foundational literacy, and problem-solving projects tailored to everyday surroundings. Original pedagogical frameworks "
-            "and structured student-learning evaluation criteria remain under active documentation and pending pilot school review."
+            "BHAVISHYA NIRMAN is an innovative educational transformation framework integrating academic learning, "
+            "practical skills, research, creativity and entrepreneurship from an early age.\n\n"
+            "It introduces multidisciplinary Skill Studios, AI-assisted learning, robotics, DeepTech, healthcare and emerging technologies.\n\n"
+            "The framework promotes experiential learning, scientific thinking, innovation and individual career development.\n\n"
+            "It aims to bridge the rural–urban education gap by ensuring equal access to quality learning and advanced technologies.\n\n"
+            "Its vision is to develop future-ready students, skilled professionals, researchers, innovators and entrepreneurs, "
+            "contributing to a knowledge-driven and self-reliant India."
         ),
         "problem_statement": (
-            "Students in underserved and rural school ecosystems often lack experiential STEM tools, contextual bilingual learning aids, and active "
-            "critical-thinking pedagogy—resulting in rote exam preparation and early disengagement from scientific inquiry."
+            "Traditional education systems often emphasize theoretical knowledge while providing limited opportunities for "
+            "practical experimentation, interdisciplinary research, technological innovation and entrepreneurship.\n\n"
+            "Students, particularly in rural and underserved communities, may have limited access to advanced learning infrastructure, "
+            "AI tools, robotics laboratories, research facilities and industry-oriented skill development.\n\n"
+            "This creates a gap between academic education, practical capabilities and future employment requirements."
         ),
         "proposed_solution": (
-            "A modular curriculum and low-cost experiential learning framework integrating bilingual (Hindi/English) science discovery activities, "
-            "real-world problem solving, and formative skill assessment rubrics co-designed with educators."
+            "BHAVISHYA NIRMAN proposes an integrated educational ecosystem that combines traditional academic learning with "
+            "multidisciplinary Skill Studios, AI-assisted education, practical experimentation, research and entrepreneurship.\n\n"
+            "Students would participate in structured, project-based learning environments designed to develop technical abilities, "
+            "creative thinking, problem-solving skills and scientific understanding.\n\n"
+            "The framework would support personalized learning pathways based on individual interests, capabilities and career aspirations."
         ),
         "validation_required": (
-            "Review original concept curriculum notes, establish rigorous formative learning-outcome metrics, and conduct ethics-reviewed classroom "
-            "pilots alongside experienced education specialists."
+            "Evaluate the effectiveness of the proposed framework through pilot educational programs, student competency assessments, "
+            "practical learning outcomes and comparative educational studies.\n\n"
+            "Validate accessibility, affordability, scalability and learning effectiveness across rural and urban educational environments."
         ),
         "collaboration_sought": (
-            "Pedagogy researchers, state education innovation councils (SCERT/DIET), rural school networks, and foundational STEM foundations."
+            "Educational policy research institutions, universities, Skill Studio & STEM pedagogy researchers, rural school networks, "
+            "and industry–academia curriculum evaluation partners for pilot studies and longitudinal competency assessment."
         ),
         "technical_description": (
-            "Conceptual educational pedagogy and experiential student-learning framework. Pilot classroom outcomes and formal assessment validation "
-            "remain information pending."
+            "Multidisciplinary educational transformation framework combining foundational academics with Skill Studios, AI-assisted learning, "
+            "robotics, DeepTech, healthcare technology training, and entrepreneurship pathways. Status: Concept / Draft Concept; validation pending."
         ),
         "metadata_json": {
-            "content_version": "2.0",
+            "content_version": "2.1",
+            "research_domain": "Education, Artificial Intelligence, Robotics, DeepTech and Entrepreneurship",
+            "visual_url": "/assets/bhavishya_nirman_concept.png",
+            "visual_caption": (
+                "Conceptual Framework Illustration (BHAVISHYA NIRMAN): Illustrates the proposed integration of Skill Studios, "
+                "AI-assisted learning, robotics labs, healthcare technology modules, and rural–urban connectivity. "
+                "Conceptual research graphic only — does not depict an existing physical facility."
+            ),
             "key_features": [
-                "Hands-on experiential STEM inquiry modules",
-                "Accessible Hindi & English bilingual scaffolding",
-                "Anti-rote foundational critical-thinking focus",
-                "Low-cost locally fabricated classroom demonstration kits",
-                "Structured longitudinal learning-outcome assessment plan",
+                "AI-assisted personalized learning",
+                "Multidisciplinary Skill Studios",
+                "Robotics and automation education",
+                "DeepTech and emerging technology training",
+                "Research and innovation laboratories",
+                "Practical healthcare technology education",
+                "Entrepreneurship and startup development",
+                "Project-based and experiential learning",
+                "Individual career development pathways",
+                "Scientific thinking and problem-solving",
+                "Rural–urban education accessibility",
+                "Early-stage innovation and creativity development",
             ],
             "scientific_significance": (
-                "Investigates low-material-cost inquiry-based pedagogy models tailored for resource-constrained multi-grade primary and middle classrooms."
+                "BHAVISHYA NIRMAN aims to connect academic knowledge with practical implementation through an interdisciplinary educational framework.\n\n"
+                "Its proposed approach emphasizes competency development, experiential learning, research-oriented education and technology-enabled instruction.\n\n"
+                "The framework seeks to establish a scalable model that educational institutions can adapt according to local resources, "
+                "student requirements and regional development priorities."
             ),
             "industrial_applications": (
-                "School STEM innovation labs, CSR foundational education initiatives, teacher-training workshops, and EdTech community centres."
+                "• Schools and higher education institutions\n"
+                "• Rural education centres\n"
+                "• AI and robotics laboratories\n"
+                "• Technical skill development centres\n"
+                "• Research and innovation hubs\n"
+                "• Entrepreneurship incubators\n"
+                "• Healthcare technology training centres\n"
+                "• Government education initiatives\n"
+                "• Industry–academia collaboration programs"
             ),
             "social_economic_impact": (
-                "Seeks to nurture early scientific temperament, creative confidence, and practical engineering literacy among rural and semi-urban youths."
+                "The proposed framework aims to improve access to advanced education, strengthen practical competencies and encourage innovation "
+                "among students from diverse socioeconomic backgrounds.\n\n"
+                "It seeks to reduce the rural–urban learning divide, improve career readiness and promote indigenous research, entrepreneurship "
+                "and technological development.\n\n"
+                "Its long-term objective is to contribute to India's knowledge economy and technological self-reliance."
             ),
             "patent_dossier_summary": (
-                "No verified patent filing recorded for BHAVISHYA NIRMAN; copyright/open educational licensing evaluation pending."
+                "Not yet verified. No patent application number, patent grant, or registration date has been verified or claimed on record for BHAVISHYA NIRMAN."
             ),
             "future_development": (
-                "Information pending formal documentation of lesson modules and structured educator review criteria."
+                "• Establish multidisciplinary Skill Studios.\n"
+                "• Develop an AI-powered personalized learning platform.\n"
+                "• Introduce robotics and DeepTech practical laboratories.\n"
+                "• Develop student innovation and research programs.\n"
+                "• Create entrepreneurship and startup incubation pathways.\n"
+                "• Expand affordable learning infrastructure in rural regions.\n"
+                "• Establish collaboration opportunities with universities, industries and research institutions.\n"
+                "• Develop measurable educational performance indicators."
             ),
         },
     },

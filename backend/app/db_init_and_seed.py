@@ -61,9 +61,12 @@ async def sync_portfolio_content_v2(session):
         v2 = INNOVATION_CONTENT_V2.get(inv.project_code)
         if not v2:
             continue
-        if meta.get("content_version") == "2.0":
+        v2_meta = dict(v2.get("metadata_json") or {})
+        target_version = v2_meta.get("content_version", "2.0")
+        if meta.get("content_version") == target_version:
             continue
         for field in (
+            "domain",
             "summary",
             "problem_statement",
             "proposed_solution",
@@ -72,11 +75,17 @@ async def sync_portfolio_content_v2(session):
             "prototype_status",
             "validation_required",
             "collaboration_sought",
+            "patent_status",
             "verification_status",
         ):
             if field in v2:
                 setattr(inv, field, v2[field])
-        inv.metadata_json = dict(v2.get("metadata_json") or {})
+        # Preserve any uploaded attachments or prior version snapshots during content sync
+        if meta.get("attachments") and "attachments" not in v2_meta:
+            v2_meta["attachments"] = meta["attachments"]
+        if meta.get("version_history") and "version_history" not in v2_meta:
+            v2_meta["version_history"] = meta["version_history"]
+        inv.metadata_json = v2_meta
         updated_count += 1
 
     patents = (await session.execute(select(PatentRecord))).scalars().all()

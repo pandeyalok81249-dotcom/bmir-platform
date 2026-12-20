@@ -32,12 +32,33 @@ export type UserRole =
   | 'external_collaborator'
   | 'viewer';
 
+export interface InnovationAttachment {
+  id: string;
+  filename: string;
+  kind: 'image' | 'document';
+  content_type?: string;
+  size_bytes?: number;
+  caption?: string;
+  url: string;
+  uploaded_by?: string;
+  uploaded_at?: string;
+}
+
+export interface InnovationVersionSnapshot {
+  version_id: string;
+  saved_at: string;
+  editor: string;
+  summary_note?: string;
+  snapshot: Record<string, any>;
+}
+
 export interface Innovation {
   id: string;
   project_code: string;
   title: string;
   title_hi?: string;
   domain: string;
+  research_domain?: string;
   summary: string;
   summary_hi?: string;
   problem_statement: string;
@@ -64,6 +85,15 @@ export interface Innovation {
   social_economic_impact?: string;
   patent_dossier_summary?: string;
   future_development?: string;
+  visual_url?: string;
+  visual_caption?: string;
+  attachments?: InnovationAttachment[];
+  draft_revision?: {
+    data: Partial<Innovation>;
+    saved_by: string;
+    saved_at: string;
+  } | null;
+  version_history?: InnovationVersionSnapshot[];
   last_edited_by?: string;
   last_edited_at?: string;
   metadata_json?: Record<string, any>;
