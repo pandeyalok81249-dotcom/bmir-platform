@@ -14,6 +14,7 @@ import {
   Zap,
   Globe2,
   Atom,
+  GraduationCap,
 } from 'lucide-react';
 
 export default function ResearchDomainsSection() {
@@ -86,6 +87,12 @@ export default function ResearchDomainsSection() {
       color: 'from-blue-600 to-indigo-600',
       description: 'Cross-cutting physical-chemical systems integrating mechanical thermodynamics, embedded IoT sensors, and mathematical optimization.',
     },
+    {
+      name: 'Education & Skill Development',
+      icon: GraduationCap,
+      color: 'from-cyan-500 to-indigo-600',
+      description: 'BHAVISHYA NIRMAN multidisciplinary Skill Studios integrating AI-assisted personalized learning, robotics, DeepTech, healthcare tech, and entrepreneurship to bridge rural-urban education gaps.',
+    },
   ];
 
   return (
@@ -101,8 +108,8 @@ export default function ResearchDomainsSection() {
           </h2>
           <p className="text-sm text-gray-400">
             {lang === 'hi'
-              ? '11 प्रमुख तकनीकी क्षेत्र जहां भारत मल्टीसेक्टर इनोवेशन एंड रिसर्च अनुसंधान एवं प्रोटोटाइप विकास संचालित करता है।'
-              : 'Eleven core engineering and research divisions where Bharat Multisector Innovation & Research actively conducts investigations and prototype development.'}
+              ? '12 प्रमुख तकनीकी क्षेत्र जहां भारत मल्टीसेक्टर इनोवेशन एंड रिसर्च अनुसंधान एवं प्रोटोटाइप विकास संचालित करता है।'
+              : 'Twelve core engineering, educational, and scientific divisions where Bharat Multisector Innovation & Research actively conducts investigations and concept-to-prototype development.'}
           </p>
         </div>
 

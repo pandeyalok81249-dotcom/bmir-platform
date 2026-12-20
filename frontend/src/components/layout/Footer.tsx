@@ -44,6 +44,7 @@ export default function Footer() {
               <li>• Renewable Energy & Green Hydrogen</li>
               <li>• Urban Infrastructure & Transit Safety</li>
               <li>• Robotics & Aquatic Automation</li>
+              <li>• Education, Skill Studios & DeepTech</li>
             </ul>
           </div>
 

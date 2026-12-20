@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import Link from 'next/link';
 import { useApp } from '@/lib/context';
 import { bmirApi } from '@/lib/api';
 import { DashboardMetrics, VerificationStatus } from '@/types/bmir';
@@ -37,13 +38,16 @@ const DOMAIN_COLORS: Record<string, string> = {
   Agriculture: '#10B981',
   Defence: '#F59E0B',
   Education: '#6366F1',
+  'Education & Skill Development': '#6366F1',
   Energy: '#2878FF',
   Export: '#EC4899',
   Governance: '#8B5CF6',
   Healthcare: '#19C7D9',
   Railways: '#3B82F6',
   Research: '#14B8A6',
+  'Rural development': '#F97316',
   'Rural Development': '#F97316',
+  'Urban safety': '#EF4444',
   'Urban Safety': '#EF4444',
   Water: '#06B6D4',
 };
@@ -258,7 +262,7 @@ export default function DashboardView() {
 
           <div className="pt-2 border-t border-[#1E3352] flex items-center justify-between text-[10px]">
             <span className="text-emerald-400 font-semibold">{verifiedInnovations} Verified</span>
-            <span className="text-gray-400">11 Sectors</span>
+            <span className="text-gray-400">{domainDist.length || 12} Sectors</span>
           </div>
         </div>
 
@@ -423,24 +427,32 @@ export default function DashboardView() {
             </button>
           </div>
 
-          <div className="grid grid-cols-2 gap-2.5 text-xs">
-            {[
-              { name: 'AI & Robotics', count: '3 Initiated' },
-              { name: 'Agriculture & Smart Farming', count: '7 Initiated' },
-              { name: 'Healthcare & Medical Tech', count: '5 Initiated' },
-              { name: 'Renewable Energy', count: '3 Initiated' },
-              { name: 'Infrastructure & Engineering', count: '3 Initiated' },
-              { name: 'Environmental Technology', count: '2 Initiated' },
-              { name: 'Advanced Materials', count: '2 Initiated' },
-              { name: 'Multidisciplinary', count: '2 Initiated' },
-            ].map((dom) => (
+          <div className="grid grid-cols-2 gap-2 text-xs max-h-[250px] overflow-y-auto pr-1">
+            {(domainDist.length > 0
+              ? domainDist
+              : [
+                  { domain: 'Agriculture', count: 7 },
+                  { domain: 'Healthcare', count: 5 },
+                  { domain: 'Energy', count: 3 },
+                  { domain: 'Defence', count: 2 },
+                  { domain: 'Governance', count: 2 },
+                  { domain: 'Railways', count: 2 },
+                  { domain: 'Education & Skill Development', count: 1 },
+                  { domain: 'Export', count: 1 },
+                  { domain: 'Research', count: 1 },
+                  { domain: 'Rural development', count: 1 },
+                  { domain: 'Urban safety', count: 1 },
+                  { domain: 'Water', count: 1 },
+                ]
+            ).map((dom) => (
               <div
-                key={dom.name}
+                key={dom.domain}
                 onClick={() => setActiveView('portfolio')}
                 className="p-2.5 rounded-xl bg-[#071426] hover:bg-[#102A43] border border-[#1E3352] hover:border-[#2878FF] cursor-pointer transition-all space-y-1"
+                title={dom.domain}
               >
-                <div className="font-bold text-white text-[11px] truncate">{dom.name}</div>
-                <div className="text-[10px] text-[#19C7D9]">{dom.count}</div>
+                <div className="font-bold text-white text-[11px] truncate">{dom.domain}</div>
+                <div className="text-[10px] text-[#19C7D9]">{dom.count} Documented</div>
               </div>
             ))}
           </div>
@@ -528,7 +540,19 @@ export default function DashboardView() {
                   </div>
                   <div className="text-[11px] text-gray-400 truncate">{inv.domain} · {inv.development_stage}</div>
                 </div>
-                <div className="shrink-0">{getVerifBadge(inv.verification_status)}</div>
+                <div className="shrink-0 flex items-center space-x-2">
+                  {getVerifBadge(inv.verification_status)}
+                  {inv.project_code && (
+                    <Link
+                      href={`/innovations/${encodeURIComponent(inv.project_code)}`}
+                      onClick={(e) => e.stopPropagation()}
+                      className="text-[10px] text-[#19C7D9] hover:text-white px-2 py-0.5 rounded bg-[#102A43] border border-[#1E3352]"
+                      title={`Open ${inv.title} Dossier Page`}
+                    >
+                      Dossier
+                    </Link>
+                  )}
+                </div>
               </div>
             ))}
           </div>

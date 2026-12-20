@@ -74,7 +74,7 @@ export default function PlatformAnalyticsView() {
           </h1>
           <p className="text-xs text-gray-400 mt-1 max-w-2xl">
             Live database analytics charting innovation distribution, verification levels, and stage
-            maturity across all 11 scientific domains.
+            maturity across all {domainData.length || 12} scientific domains.
           </p>
         </div>
       </div>
@@ -136,7 +136,7 @@ export default function PlatformAnalyticsView() {
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={domainData} layout="vertical" margin={{ left: 20, right: 20 }}>
                 <XAxis type="number" stroke="#64748b" textAnchor="end" fontSize={11} />
-                <YAxis dataKey="domain" type="category" stroke="#94a3b8" fontSize={10} width={100} />
+                <YAxis dataKey="domain" type="category" stroke="#94a3b8" fontSize={10} width={160} />
                 <Tooltip
                   contentStyle={{ backgroundColor: '#071426', borderColor: '#1E3352', borderRadius: '12px' }}
                 />
