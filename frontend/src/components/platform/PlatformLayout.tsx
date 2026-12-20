@@ -39,6 +39,7 @@ import {
   CheckCircle2,
   Sun,
   Moon,
+  Lock,
 } from 'lucide-react';
 
 interface NavItem {
@@ -59,7 +60,20 @@ interface PlatformLayoutProps {
 }
 
 export default function PlatformLayout({ children }: PlatformLayoutProps) {
-  const { user, logout, activeView, setActiveView, lang, setLang, theme, toggleTheme, t } = useApp();
+  const {
+    user,
+    isAuthenticated,
+    isAdminAuthenticated,
+    setIsAuthModalOpen,
+    signOutAdmin,
+    activeView,
+    setActiveView,
+    lang,
+    setLang,
+    theme,
+    toggleTheme,
+    t,
+  } = useApp();
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -323,6 +337,30 @@ export default function PlatformLayout({ children }: PlatformLayoutProps) {
             )}
           </div>
 
+          {/* Admin Session Status / Sign In */}
+          {!isAdminAuthenticated ? (
+            <button
+              type="button"
+              onClick={() => setIsAuthModalOpen(true)}
+              className="hidden sm:flex items-center space-x-1.5 px-2.5 py-1.5 rounded-xl bg-[#102A43] hover:bg-[#1E3352] text-[11px] font-semibold text-gray-200 border border-[#1E3352] transition-colors"
+              title="Sign in as Administrator or Founder to edit records"
+            >
+              <Lock className="w-3 h-3 text-[#19C7D9]" />
+              <span>Admin Sign In</span>
+            </button>
+          ) : (
+            <button
+              type="button"
+              onClick={signOutAdmin}
+              className="hidden sm:flex items-center space-x-1.5 px-2.5 py-1.5 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 text-[11px] font-semibold text-emerald-300 border border-emerald-500/30 transition-colors"
+              title="Admin edit privileges active. Click to sign out."
+            >
+              <ShieldCheck className="w-3 h-3" />
+              <span>Admin Active</span>
+              <LogOut className="w-3 h-3 opacity-75" />
+            </button>
+          )}
+
           {/* User Profile Pill */}
           <div
             onClick={() => setActiveView('profile')}
@@ -343,7 +381,11 @@ export default function PlatformLayout({ children }: PlatformLayoutProps) {
             </div>
 
             <button
-              onClick={() => setActiveView('public')}
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                setActiveView('public');
+              }}
               title="Return to Public Portal"
               className="p-1.5 rounded-lg text-gray-400 hover:text-[#19C7D9] transition-colors ml-1"
             >

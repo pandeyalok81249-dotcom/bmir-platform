@@ -27,7 +27,98 @@ from app.models.bmir import (
     BMIRSession,
     BMIRNotification,
 )
-from sqlalchemy import select
+from sqlalchemy import inspect, select, text
+from app.bmir_portfolio_content import (
+    INNOVATION_CONTENT_V2,
+    PATENT_CONTENT_V2,
+    PROJECT_CONTENT_V2,
+)
+
+
+def _ensure_optional_columns(sync_conn):
+    """Idempotently add metadata_json columns to existing SQLite/PostgreSQL tables."""
+    inspector = inspect(sync_conn)
+    for table_name in ("bmir_patent_records", "bmir_research_projects"):
+        if table_name in inspector.get_table_names():
+            cols = [c["name"] for c in inspector.get_columns(table_name)]
+            if "metadata_json" not in cols:
+                sync_conn.execute(text(f"ALTER TABLE {table_name} ADD COLUMN metadata_json JSON"))
+
+
+async def sync_portfolio_content_v2(session):
+    """
+    Updates existing Innovations, PatentRecords, and ResearchProjects in-place with
+    authentic v2.0 structured research content without duplicating records or
+    overwriting manual administrator edits.
+    """
+    updated_count = 0
+
+    invs = (await session.execute(select(Innovation))).scalars().all()
+    for inv in invs:
+        meta = dict(inv.metadata_json or {})
+        if meta.get("admin_edited"):
+            continue
+        v2 = INNOVATION_CONTENT_V2.get(inv.project_code)
+        if not v2:
+            continue
+        if meta.get("content_version") == "2.0":
+            continue
+        for field in (
+            "summary",
+            "problem_statement",
+            "proposed_solution",
+            "technical_description",
+            "development_stage",
+            "prototype_status",
+            "validation_required",
+            "collaboration_sought",
+            "verification_status",
+        ):
+            if field in v2:
+                setattr(inv, field, v2[field])
+        inv.metadata_json = dict(v2.get("metadata_json") or {})
+        updated_count += 1
+
+    patents = (await session.execute(select(PatentRecord))).scalars().all()
+    for pat in patents:
+        meta = dict(pat.metadata_json or {})
+        if meta.get("admin_edited"):
+            continue
+        v2 = PATENT_CONTENT_V2.get(pat.application_number)
+        if not v2:
+            continue
+        if meta.get("content_version") == "2.0":
+            continue
+        if v2.get("claims_summary"):
+            pat.claims_summary = v2["claims_summary"]
+        pat.metadata_json = dict(v2.get("metadata_json") or {})
+        updated_count += 1
+
+    projects = (await session.execute(select(ResearchProject))).scalars().all()
+    for prj in projects:
+        meta = dict(prj.metadata_json or {})
+        if meta.get("admin_edited"):
+            continue
+        v2 = PROJECT_CONTENT_V2.get(prj.project_code)
+        if not v2:
+            continue
+        if meta.get("content_version") == "2.0":
+            continue
+        for field in (
+            "objective",
+            "research_questions",
+            "methodology",
+            "technical_requirements",
+            "expected_outcome",
+        ):
+            if field in v2:
+                setattr(prj, field, v2[field])
+        prj.metadata_json = dict(v2.get("metadata_json") or {})
+        updated_count += 1
+
+    if updated_count > 0:
+        await session.commit()
+        print(f"Synchronized {updated_count} portfolio records to authentic v2.0 content.")
 
 
 # Domain descriptions mapping
@@ -51,6 +142,7 @@ async def init_and_seed():
     async with engine.begin() as conn:
         # Create all tables defined in Base
         await conn.run_sync(Base.metadata.create_all)
+        await conn.run_sync(_ensure_optional_columns)
     print("Tables created successfully.")
 
     async with async_session_maker() as session:
@@ -179,7 +271,7 @@ async def init_and_seed():
                     proto_status = "Research concept formulation; prototype not independently verified."
 
                 # Verification status strictly defined
-                if pat_no in ["202631023777", "202631058488", "202631093158"]:
+                if pat_no in ["202631048563", "202631058488"]:
                     verif_status = "Verified"
                 elif pat_no:
                     verif_status = "Pending verification"
@@ -686,7 +778,7 @@ async def init_and_seed():
                 user_id=founder.id,
                 category="patent",
                 title="IPO Gazette Publication Verified",
-                content="Patent Application 202631023777 verified in IPO Journal Issue 23/2026.",
+                content="Patent Application 202631048563 verified in IPO Journal Issue 23/2026.",
                 link_url="patents",
                 is_read=True,
             )
@@ -712,6 +804,9 @@ async def init_and_seed():
             print("Seeding successfully completed!")
         else:
             print("Innovations already seeded in database.")
+
+        # Idempotently synchronize all innovations, patents, and projects to v2.0 content
+        await sync_portfolio_content_v2(session)
 
 if __name__ == "__main__":
     asyncio.run(init_and_seed())

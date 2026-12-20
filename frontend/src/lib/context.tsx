@@ -13,10 +13,13 @@ interface AppContextType {
   toggleTheme: () => void;
   t: typeof translations.en;
   user: User | null;
-  setUser: (u: User | null) => void;
+  isAuthenticated: boolean;
+  isAdminAuthenticated: boolean;
+  setUser: (u: User | null, authenticated?: boolean) => void;
   refreshUser: () => Promise<void>;
   logout: () => void;
   confirmLogout: () => Promise<void>;
+  signOutAdmin: () => Promise<void>;
   logoutModalOpen: boolean;
   setLogoutModalOpen: (open: boolean) => void;
   isAuthModalOpen: boolean;
@@ -39,12 +42,15 @@ const DEFAULT_OFFICIAL_FOUNDER: User = {
   mfa_enabled: false,
 };
 
+const ADMIN_EDIT_ROLES = new Set(['super_admin', 'founder', 'research_admin']);
+
 const AppContext = createContext<AppContextType | undefined>(undefined);
 
 export function AppProvider({ children }: { children: React.ReactNode }) {
   const [lang, setLangState] = useState<Language>('en');
   const [theme, setThemeState] = useState<'dark' | 'light'>('dark');
   const [user, setUserState] = useState<User | null>(DEFAULT_OFFICIAL_FOUNDER);
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
   const [logoutModalOpen, setLogoutModalOpen] = useState(false);
   const [activeView, setActiveView] = useState<string>('public'); // 'public' | 'dashboard' | 'assistant' | 'multimodel' etc.
@@ -67,21 +73,31 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       setLangState(savedLang);
     }
 
-    // Check saved auth user
+    // Check saved auth user & validate real backend JWT token
+    const token = localStorage.getItem('bmir_access_token');
     const savedUser = localStorage.getItem('bmir_user');
-    if (savedUser) {
+    if (token && savedUser) {
       try {
         setUserState(JSON.parse(savedUser));
+        setIsAuthenticated(true);
       } catch {}
     }
 
-    // Validate with /auth/me
-    bmirApi.getMe().then((me) => {
-      if (me) {
-        setUserState(me);
-        localStorage.setItem('bmir_user', JSON.stringify(me));
-      }
-    });
+    if (token) {
+      bmirApi.getMe().then((me) => {
+        if (me) {
+          setUserState(me);
+          setIsAuthenticated(true);
+          localStorage.setItem('bmir_user', JSON.stringify(me));
+        } else {
+          // Token expired or invalid: fall back cleanly to open public viewer state
+          localStorage.removeItem('bmir_access_token');
+          localStorage.removeItem('bmir_user');
+          setIsAuthenticated(false);
+          setUserState(DEFAULT_OFFICIAL_FOUNDER);
+        }
+      });
+    }
   }, []);
 
   const setTheme = (newTheme: 'dark' | 'light') => {
@@ -104,28 +120,51 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     const me = await bmirApi.getMe();
     if (me) {
       setUserState(me);
+      setIsAuthenticated(true);
       localStorage.setItem('bmir_user', JSON.stringify(me));
     }
   };
 
-  const setUser = (newUser: User | null) => {
-    setUserState(newUser);
+  const setUser = (newUser: User | null, authenticated?: boolean) => {
     if (newUser) {
+      setUserState(newUser);
       localStorage.setItem('bmir_user', JSON.stringify(newUser));
+      if (authenticated !== undefined) {
+        setIsAuthenticated(authenticated);
+      } else if (typeof window !== 'undefined' && localStorage.getItem('bmir_access_token')) {
+        setIsAuthenticated(true);
+      }
     } else {
+      setUserState(DEFAULT_OFFICIAL_FOUNDER);
+      setIsAuthenticated(false);
       localStorage.removeItem('bmir_user');
       localStorage.removeItem('bmir_access_token');
     }
   };
 
+  const signOutAdmin = async () => {
+    await bmirApi.serverLogout();
+    setIsAuthenticated(false);
+    setUserState(DEFAULT_OFFICIAL_FOUNDER);
+    setLogoutModalOpen(false);
+  };
+
   const logout = () => {
-    setActiveView('public');
+    if (isAuthenticated) {
+      setLogoutModalOpen(true);
+    } else {
+      setActiveView('public');
+    }
   };
 
   const confirmLogout = async () => {
-    setLogoutModalOpen(false);
+    await signOutAdmin();
     setActiveView('public');
   };
+
+  const isAdminAuthenticated = Boolean(
+    isAuthenticated && user?.role && ADMIN_EDIT_ROLES.has(user.role)
+  );
 
   const t = translations[lang];
 
@@ -139,10 +178,13 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         toggleTheme,
         t,
         user,
+        isAuthenticated,
+        isAdminAuthenticated,
         setUser,
         refreshUser,
         logout,
         confirmLogout,
+        signOutAdmin,
         logoutModalOpen,
         setLogoutModalOpen,
         isAuthModalOpen,

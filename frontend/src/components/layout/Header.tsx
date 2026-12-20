@@ -1,12 +1,15 @@
 'use client';
 
 import React, { useState } from 'react';
+import { usePathname, useRouter } from 'next/navigation';
 import { useApp } from '@/lib/context';
 import { Sparkles, Globe, User, LogOut, Menu, X, Shield, ChevronRight } from 'lucide-react';
 
 export default function Header() {
   const { lang, setLang, t, user, logout, setIsAuthModalOpen, activeView, setActiveView } = useApp();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const pathname = usePathname();
+  const router = useRouter();
 
   const navLinks = [
     { id: 'about', label: t.nav.about, href: '#about' },
@@ -21,9 +24,21 @@ export default function Header() {
   const handleNavClick = (href: string) => {
     setActiveView('public');
     setMobileMenuOpen(false);
+    if (pathname !== '/') {
+      router.push(`/${href}`);
+      return;
+    }
     const element = document.querySelector(href);
     if (element) {
       element.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
+  const enterLab = () => {
+    setActiveView('dashboard');
+    setMobileMenuOpen(false);
+    if (pathname !== '/') {
+      router.push('/');
     }
   };
 
@@ -35,7 +50,11 @@ export default function Header() {
           className="flex items-center space-x-3 cursor-pointer group"
           onClick={() => {
             setActiveView('public');
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            if (pathname !== '/') {
+              router.push('/');
+            } else {
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
           }}
         >
           <div className="w-11 h-11 rounded-xl bg-gradient-to-tr from-[#2878FF] to-[#19C7D9] flex items-center justify-center font-bold text-white shadow-lg shadow-blue-500/20 group-hover:scale-105 transition-transform">
@@ -80,7 +99,7 @@ export default function Header() {
 
           {/* AI Lab Access Button - Direct Open Access */}
           <button
-            onClick={() => setActiveView('dashboard')}
+            onClick={enterLab}
             className="flex items-center space-x-2 px-4 py-2 rounded-lg bg-gradient-to-r from-[#2878FF] to-[#19C7D9] hover:opacity-95 text-white font-semibold text-xs tracking-wide shadow-md shadow-blue-500/25 transition-all"
           >
             <Sparkles className="w-3.5 h-3.5 text-white animate-pulse" />
@@ -90,7 +109,7 @@ export default function Header() {
           {/* Institutional Open Access Badge for Government & Reviewers */}
           <div className="flex items-center space-x-2 pl-2 border-l border-[#1E3352]">
             <button
-              onClick={() => setActiveView('dashboard')}
+              onClick={enterLab}
               className="flex items-center space-x-2 text-xs font-semibold text-gray-200 bg-[#102A43] hover:bg-[#1E3352] px-3 py-1.5 rounded-lg border border-[#1E3352]"
               title="Official Institutional Access"
             >
@@ -134,10 +153,7 @@ export default function Header() {
           </div>
           <div className="pt-2 flex flex-col space-y-2">
             <button
-              onClick={() => {
-                setMobileMenuOpen(false);
-                setActiveView('dashboard');
-              }}
+              onClick={enterLab}
               className="w-full py-2.5 rounded-lg bg-gradient-to-r from-[#2878FF] to-[#19C7D9] text-white font-semibold text-center text-sm shadow"
             >
               {t.hero.enterLab}

@@ -164,6 +164,7 @@ class PatentRecord(Base):
     verification_status: Mapped[str] = mapped_column(
         String(50), default="Pending verification", index=True, nullable=False
     )  # Verified, Pending verification, Draft, Unpublished, Archived
+    metadata_json: Mapped[Optional[Dict[str, Any]]] = mapped_column(JSON, nullable=True)
     
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now, nullable=False)
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now, onupdate=utc_now, nullable=False)
@@ -193,6 +194,7 @@ class ResearchProject(Base):
     lead_researcher: Mapped[str] = mapped_column(String(255), default="Binod Pandey", nullable=False)
     team_members: Mapped[Optional[str]] = mapped_column(String(255), nullable=True)
     expected_outcome: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
+    metadata_json: Mapped[Optional[Dict[str, Any]]] = mapped_column(JSON, nullable=True)
     
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now, nullable=False)
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now, onupdate=utc_now, nullable=False)

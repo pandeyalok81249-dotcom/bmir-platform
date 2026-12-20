@@ -167,3 +167,75 @@ def test_ai_reasoning_and_multi_model():
     assert "step_6_innovation_directions" in disc
     assert len(disc["step_6_innovation_directions"]) >= 2
 
+
+def test_krishi_bodh_one_and_portfolio_v2_authenticity():
+    # Ensure KRISHI-BODH ONE reflects exact requested authentic v2.0 research dossier
+    res = client.get("/api/v1/bmir/innovations/BMIR-AGR-001")
+    assert res.status_code == 200
+    k = res.json()
+    assert k["project_code"] == "BMIR-AGR-001"
+    assert k["title"] == "KRISHI-BODH ONE"
+    assert k["domain"] == "Agriculture"
+    assert k["development_stage"] == "Concept"
+    assert k["verification_status"] == "Draft"
+    assert "intelligent agricultural rover designed to assess soil conditions" in k["summary"]
+    assert "flood exposure can lead to unsuitable crop selection" in k["problem_statement"]
+    assert len(k["key_features"]) == 10
+    assert k["prototype_status"] == "Research concept formulation; prototype not independently verified."
+    assert k["patent_application_no"] is None
+
+    # Verify all 27 innovations have unique non-duplicated summaries and all required dossier fields
+    all_res = client.get("/api/v1/bmir/innovations")
+    assert all_res.status_code == 200
+    items = all_res.json()
+    assert len(items) == 27
+    summaries = [item["summary"] for item in items]
+    assert len(set(summaries)) == 27
+    for item in items:
+        assert item["scientific_significance"]
+        assert item["industrial_applications"]
+        assert item["social_economic_impact"]
+        assert item["patent_dossier_summary"]
+        assert item["future_development"]
+        assert len(item["key_features"]) >= 3
+
+
+def test_admin_only_innovation_edit_and_persistence():
+    # 1. Anonymous user cannot edit (401)
+    anon_res = client.put(
+        "/api/v1/bmir/innovations/BMIR-AGR-001",
+        json={"social_economic_impact": "Unauthorized edit attempt"},
+    )
+    assert anon_res.status_code == 401
+
+    # 2. Founder/Admin can edit and persist
+    login_res = client.post(
+        "/api/v1/bmir/auth/login",
+        json={"email": "admin@bmirresearch.in", "password": "Bmir@2026!Enterprise"},
+    )
+    assert login_res.status_code == 200
+    admin_token = login_res.json()["access_token"]
+
+    orig = client.get("/api/v1/bmir/innovations/BMIR-AGR-001").json()
+    updated_future = f"{orig['future_development']} [Verified Test Update]"
+
+    put_res = client.put(
+        f"/api/v1/bmir/innovations/{orig['id']}",
+        headers={"Authorization": f"Bearer {admin_token}"},
+        json={"future_development": updated_future},
+    )
+    assert put_res.status_code == 200
+    assert put_res.json()["innovation"]["future_development"] == updated_future
+
+    # Verify persistence on subsequent fresh GET
+    after = client.get("/api/v1/bmir/innovations/BMIR-AGR-001").json()
+    assert after["future_development"] == updated_future
+    assert after["metadata_json"]["admin_edited"] is True
+
+    # Restore original future_development & clean test flag in DB cleanly
+    client.put(
+        f"/api/v1/bmir/innovations/{orig['id']}",
+        headers={"Authorization": f"Bearer {admin_token}"},
+        json={"future_development": orig["future_development"]},
+    )
+

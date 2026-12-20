@@ -4,12 +4,14 @@ import React, { useState, useEffect } from 'react';
 import { useApp } from '@/lib/context';
 import { bmirApi } from '@/lib/api';
 import { ResearchProject } from '@/types/bmir';
-import { FolderGit2, Users, Target, Activity, CheckCircle, ArrowRight } from 'lucide-react';
+import RecordDossierModal from '@/components/shared/RecordDossierModal';
+import { FolderGit2, Users, ArrowRight } from 'lucide-react';
 
 export default function ResearchProjectsSection() {
   const { t, lang } = useApp();
   const [projects, setProjects] = useState<ResearchProject[]>([]);
   const [loading, setLoading] = useState(true);
+  const [selectedProject, setSelectedProject] = useState<ResearchProject | null>(null);
 
   useEffect(() => {
     bmirApi.getResearchProjects().then((data) => {
@@ -45,7 +47,8 @@ export default function ResearchProjectsSection() {
             {projects.map((prj) => (
               <div
                 key={prj.id}
-                className="bg-[#0D1829] border border-[#1E3352] rounded-3xl p-6 sm:p-8 space-y-6 hover:border-blue-500/40 transition-colors"
+                onClick={() => setSelectedProject(prj)}
+                className="bg-[#0D1829] border border-[#1E3352] rounded-3xl p-6 sm:p-8 space-y-6 hover:border-blue-500/40 transition-colors cursor-pointer group"
               >
                 <div className="flex items-center justify-between">
                   <span className="px-3 py-1 text-xs font-bold rounded-lg bg-[#102A43] text-[#19C7D9] border border-[#1E3352]">
@@ -98,24 +101,32 @@ export default function ResearchProjectsSection() {
                   </div>
                 </div>
 
-                {/* Team members */}
-                <div className="flex items-center justify-between text-xs text-gray-400 pt-2 border-t border-[#1E3352]">
+                {/* Team members & Inspector Trigger */}
+                <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-gray-400 pt-2 border-t border-[#1E3352]">
                   <div className="flex items-center space-x-2">
                     <Users className="w-4 h-4 text-[#19C7D9]" />
                     <span>
                       <strong>Lead:</strong> {prj.lead_researcher}
                     </span>
                   </div>
-                  {prj.team_members && (
-                    <div className="text-[11px] text-gray-400 truncate max-w-[200px]">
-                      Team: {prj.team_members}
-                    </div>
-                  )}
+                  <span className="inline-flex items-center space-x-1 text-[#19C7D9] font-semibold group-hover:translate-x-0.5 transition-transform">
+                    <span>Inspect Project Dossier</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </span>
                 </div>
               </div>
             ))}
           </div>
         )}
+
+        <RecordDossierModal
+          target={selectedProject ? { kind: 'project', record: selectedProject } : null}
+          onClose={() => setSelectedProject(null)}
+          onProjectUpdated={(updated) => {
+            setProjects((prev) => prev.map((item) => (item.id === updated.id ? updated : item)));
+            setSelectedProject(updated);
+          }}
+        />
       </div>
     </section>
   );

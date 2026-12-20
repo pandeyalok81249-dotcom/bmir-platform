@@ -58,7 +58,17 @@ export interface Innovation {
   is_published: boolean;
   is_confidential?: boolean;
   verification_status?: VerificationStatus;
+  key_features?: string[];
+  scientific_significance?: string;
+  industrial_applications?: string;
+  social_economic_impact?: string;
+  patent_dossier_summary?: string;
+  future_development?: string;
+  last_edited_by?: string;
+  last_edited_at?: string;
+  metadata_json?: Record<string, any>;
   created_at?: string;
+  updated_at?: string;
 }
 
 export interface PatentRecord {
@@ -83,6 +93,7 @@ export interface PatentRecord {
   is_confidential: boolean;
   innovation_code?: string;
   innovation_id?: string;
+  metadata_json?: Record<string, any>;
 }
 
 export interface ResearchProject {
@@ -100,6 +111,7 @@ export interface ResearchProject {
   lead_researcher: string;
   team_members?: string;
   expected_outcome?: string;
+  metadata_json?: Record<string, any>;
   created_at?: string;
   experiments?: Experiment[];
 }

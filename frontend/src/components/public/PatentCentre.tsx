@@ -4,7 +4,8 @@ import React, { useState, useEffect } from 'react';
 import { useApp } from '@/lib/context';
 import { bmirApi } from '@/lib/api';
 import { PatentRecord } from '@/types/bmir';
-import { ShieldCheck, FileCheck, Search, AlertTriangle, ExternalLink, BookOpen, Clock } from 'lucide-react';
+import RecordDossierModal from '@/components/shared/RecordDossierModal';
+import { ShieldCheck, FileCheck, Search, AlertTriangle, BookOpen, ArrowRight } from 'lucide-react';
 
 export default function PatentCentre() {
   const { t, lang } = useApp();
@@ -12,6 +13,7 @@ export default function PatentCentre() {
   const [filterType, setFilterType] = useState<string>('all');
   const [search, setSearch] = useState('');
   const [loading, setLoading] = useState(true);
+  const [selectedPatent, setSelectedPatent] = useState<PatentRecord | null>(null);
 
   useEffect(() => {
     bmirApi
@@ -101,7 +103,8 @@ export default function PatentCentre() {
               return (
                 <div
                   key={p.id}
-                  className={`bg-[#0D1829] border rounded-2xl p-6 transition-all ${isPublished ? 'border-cyan-500/40 bg-gradient-to-r from-[#0D1829] to-[#0A1A2E]' : 'border-[#1E3352]'
+                  onClick={() => setSelectedPatent(p)}
+                  className={`bg-[#0D1829] border rounded-2xl p-6 transition-all cursor-pointer hover:border-[#2878FF]/60 ${isPublished ? 'border-cyan-500/40 bg-gradient-to-r from-[#0D1829] to-[#0A1A2E]' : 'border-[#1E3352]'
                     }`}
                 >
                   <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
@@ -149,6 +152,13 @@ export default function PatentCentre() {
                           Documentation Evidence: {p.verification_notes}
                         </p>
                       )}
+
+                      <div className="pt-2">
+                        <span className="inline-flex items-center space-x-1.5 text-xs font-semibold text-[#19C7D9]">
+                          <span>Inspect Full Patent & Technical Dossier</span>
+                          <ArrowRight className="w-3.5 h-3.5" />
+                        </span>
+                      </div>
                     </div>
 
                     {/* Published Journal Reference Callout */}
@@ -177,6 +187,15 @@ export default function PatentCentre() {
             })}
           </div>
         )}
+
+        <RecordDossierModal
+          target={selectedPatent ? { kind: 'patent', record: selectedPatent } : null}
+          onClose={() => setSelectedPatent(null)}
+          onPatentUpdated={(updated) => {
+            setPatents((prev) => prev.map((item) => (item.id === updated.id ? updated : item)));
+            setSelectedPatent(updated);
+          }}
+        />
       </div>
     </section>
   );

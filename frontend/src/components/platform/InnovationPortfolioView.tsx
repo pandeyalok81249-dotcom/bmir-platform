@@ -3,21 +3,17 @@
 import React, { useState, useEffect } from 'react';
 import { useApp } from '@/lib/context';
 import { bmirApi } from '@/lib/api';
-import { Innovation, VerificationStatus } from '@/types/bmir';
+import { Innovation } from '@/types/bmir';
+import InnovationInspectorModal from '@/components/shared/InnovationInspectorModal';
 import {
-  Sparkles,
+  DEVELOPMENT_STAGES,
+  PatentStatusPill,
+  VerificationBadge,
+} from '@/components/shared/StatusIndicators';
+import {
   Search,
-  Filter,
-  CheckCircle2,
-  Clock,
-  FileEdit,
-  EyeOff,
-  Archive,
-  BookOpen,
-  Cpu,
   Layers,
   ArrowRight,
-  ExternalLink,
   ShieldAlert,
 } from 'lucide-react';
 
@@ -45,8 +41,7 @@ export default function InnovationPortfolioView() {
   }, []);
 
   const domains = ['All', ...Array.from(new Set(innovations.map((i) => i.domain)))];
-  const stages = ['All', 'Concept', 'Feasibility', 'Prototype', 'Testing', 'Validation'];
-  const verifStatuses = ['All', 'Verified', 'Pending verification', 'Draft', 'Unpublished', 'Archived'];
+  const stages = ['All', ...DEVELOPMENT_STAGES];
 
   const filtered = innovations.filter((item) => {
     const matchesSearch =
@@ -67,44 +62,9 @@ export default function InnovationPortfolioView() {
     return matchesSearch && matchesDomain && matchesStage && matchesVerif;
   });
 
-  const getVerifBadge = (status?: VerificationStatus) => {
-    switch (status) {
-      case 'Verified':
-        return (
-          <span className="inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
-            <CheckCircle2 className="w-3 h-3" />
-            <span>Verified Record</span>
-          </span>
-        );
-      case 'Pending verification':
-        return (
-          <span className="inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/10 text-amber-400 border border-amber-500/30">
-            <Clock className="w-3 h-3" />
-            <span>Pending Verification</span>
-          </span>
-        );
-      case 'Draft':
-        return (
-          <span className="inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-blue-500/10 text-blue-400 border border-blue-500/30">
-            <FileEdit className="w-3 h-3" />
-            <span>Draft Concept</span>
-          </span>
-        );
-      case 'Unpublished':
-        return (
-          <span className="inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-purple-500/10 text-purple-400 border border-purple-500/30">
-            <EyeOff className="w-3 h-3" />
-            <span>Unpublished / Confidential</span>
-          </span>
-        );
-      default:
-        return (
-          <span className="inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-gray-500/10 text-gray-400 border border-gray-500/30">
-            <Clock className="w-3 h-3" />
-            <span>Under Review</span>
-          </span>
-        );
-    }
+  const handleUpdatedInnovation = (updated: Innovation) => {
+    setInnovations((prev) => prev.map((item) => (item.id === updated.id ? updated : item)));
+    setActiveInnovation(updated);
   };
 
   return (
@@ -241,7 +201,7 @@ export default function InnovationPortfolioView() {
                   <span className="font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-[#102A43] text-gray-300">
                     {inv.project_code}
                   </span>
-                  {getVerifBadge(inv.verification_status)}
+                  <VerificationBadge status={inv.verification_status} />
                 </div>
 
                 <div>
@@ -254,6 +214,13 @@ export default function InnovationPortfolioView() {
                 <p className="text-xs text-gray-400 line-clamp-3 leading-relaxed">
                   {inv.summary}
                 </p>
+
+                <div className="pt-1">
+                  <PatentStatusPill
+                    appNo={inv.patent_application_no}
+                    patentStatus={inv.patent_status}
+                  />
+                </div>
               </div>
 
               <div className="pt-3 border-t border-[#1E3352] flex items-center justify-between text-[11px]">
@@ -262,7 +229,7 @@ export default function InnovationPortfolioView() {
                   <span className="text-gray-300 font-medium">{inv.development_stage}</span>
                 </div>
                 <span className="text-[#19C7D9] font-semibold flex items-center space-x-1 group-hover:translate-x-1 transition-transform">
-                  <span>Inspect</span>
+                  <span>Inspect Dossier</span>
                   <ArrowRight className="w-3 h-3" />
                 </span>
               </div>
@@ -271,88 +238,16 @@ export default function InnovationPortfolioView() {
         </div>
       )}
 
-      {/* Modal Inspector for Selected Innovation */}
-      {activeInnovation && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
-          <div className="bg-[#0D1829] border border-[#1E3352] rounded-3xl max-w-2xl w-full p-6 sm:p-8 space-y-5 max-h-[90vh] overflow-y-auto text-white shadow-2xl">
-            <div className="flex items-center justify-between border-b border-[#1E3352] pb-4">
-              <div className="space-y-1">
-                <div className="flex items-center space-x-2">
-                  <span className="font-mono text-xs font-bold px-2 py-0.5 rounded bg-[#102A43] text-gray-300">
-                    {activeInnovation.project_code}
-                  </span>
-                  {getVerifBadge(activeInnovation.verification_status)}
-                </div>
-                <h2 className="text-xl font-bold font-heading text-white">{activeInnovation.title}</h2>
-                <div className="text-xs text-[#19C7D9]">{activeInnovation.domain}</div>
-              </div>
-              <button
-                onClick={() => setActiveInnovation(null)}
-                className="p-2 rounded-xl text-gray-400 hover:text-white bg-[#102A43]"
-              >
-                ✕
-              </button>
-            </div>
-
-            <div className="space-y-4 text-xs">
-              <div className="space-y-1">
-                <div className="font-semibold text-gray-300">Problem Statement</div>
-                <p className="text-gray-400 leading-relaxed bg-[#071426] p-3 rounded-xl border border-[#1E3352]">
-                  {activeInnovation.problem_statement}
-                </p>
-              </div>
-
-              <div className="space-y-1">
-                <div className="font-semibold text-gray-300">Proposed Solution & Mechanism</div>
-                <p className="text-gray-400 leading-relaxed bg-[#071426] p-3 rounded-xl border border-[#1E3352]">
-                  {activeInnovation.proposed_solution}
-                </p>
-              </div>
-
-              <div className="grid grid-cols-2 gap-3">
-                <div className="bg-[#071426] p-3 rounded-xl border border-[#1E3352] space-y-1">
-                  <div className="text-gray-400">Development Stage</div>
-                  <div className="font-bold text-white">{activeInnovation.development_stage}</div>
-                </div>
-                <div className="bg-[#071426] p-3 rounded-xl border border-[#1E3352] space-y-1">
-                  <div className="text-gray-400">Prototype Status</div>
-                  <div className="font-semibold text-gray-300">{activeInnovation.prototype_status}</div>
-                </div>
-              </div>
-
-              {activeInnovation.patent_application_no && (
-                <div className="bg-[#071426] p-3 rounded-xl border border-blue-500/30 space-y-1">
-                  <div className="text-blue-400 font-semibold">IPO Patent Filing Reference</div>
-                  <div className="text-white font-mono font-bold">
-                    Application #{activeInnovation.patent_application_no}
-                  </div>
-                  <div className="text-[11px] text-gray-400">
-                    Status: {activeInnovation.patent_status}
-                  </div>
-                </div>
-              )}
-
-              {activeInnovation.validation_required && (
-                <div className="space-y-1">
-                  <div className="font-semibold text-gray-300">Required Scientific Validation</div>
-                  <p className="text-gray-400 bg-[#071426] p-3 rounded-xl border border-[#1E3352]">
-                    {activeInnovation.validation_required}
-                  </p>
-                </div>
-              )}
-            </div>
-
-            <div className="pt-3 border-t border-[#1E3352] flex justify-end">
-              <button
-                onClick={() => setActiveInnovation(null)}
-                className="px-4 py-2 rounded-xl bg-[#102A43] hover:bg-[#1E3352] text-xs font-semibold"
-              >
-                Close Inspector
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
+      {/* Upgraded Expandable Innovation Inspector with Admin Editing */}
+      <InnovationInspectorModal
+        innovation={activeInnovation}
+        onClose={() => setActiveInnovation(null)}
+        onUpdated={handleUpdatedInnovation}
+        onCollaborateClick={() => {
+          setActiveInnovation(null);
+          setActiveView('public');
+        }}
+      />
     </div>
   );
 }

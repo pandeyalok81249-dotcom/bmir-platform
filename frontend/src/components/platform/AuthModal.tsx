@@ -30,13 +30,12 @@ export default function AuthModal() {
           full_name: fullName,
           organization: organization || 'Independent Researcher',
         });
-        setUser(res.user);
+        setUser(res.user, true);
       } else {
         const res = await bmirApi.login(email, password);
-        setUser(res.user);
+        setUser(res.user, true);
       }
       setIsAuthModalOpen(false);
-      setActiveView('dashboard');
     } catch (err: any) {
       setErrorMsg(err.message || 'Authentication failed');
     } finally {
@@ -45,7 +44,7 @@ export default function AuthModal() {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
       <div className="relative bg-[#0D1829] border border-[#1E3352] rounded-3xl max-w-md w-full p-6 sm:p-8 space-y-6 shadow-2xl text-white">
         {/* Close Button */}
         <button

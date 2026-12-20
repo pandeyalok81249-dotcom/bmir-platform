@@ -3,16 +3,15 @@
 import React, { useState, useEffect } from 'react';
 import { useApp } from '@/lib/context';
 import { bmirApi } from '@/lib/api';
-import { ResearchProject, VerificationStatus } from '@/types/bmir';
+import { ResearchProject } from '@/types/bmir';
+import RecordDossierModal from '@/components/shared/RecordDossierModal';
 import {
   FolderGit2,
   CheckCircle2,
-  Clock,
   User,
   Users,
   Target,
   FileQuestion,
-  FlaskConical,
   ArrowRight,
   ShieldAlert,
 } from 'lucide-react';
@@ -78,7 +77,8 @@ export default function ResearchProjectsView() {
           {projects.map((p) => (
             <div
               key={p.id}
-              className="bg-[#0D1829] border border-[#1E3352] hover:border-[#2878FF]/60 rounded-3xl p-6 space-y-5 transition-all shadow-lg flex flex-col justify-between"
+              onClick={() => setSelectedProject(p)}
+              className="bg-[#0D1829] border border-[#1E3352] hover:border-[#2878FF]/60 rounded-3xl p-6 space-y-5 transition-all shadow-lg flex flex-col justify-between cursor-pointer group"
             >
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
@@ -137,17 +137,24 @@ export default function ResearchProjectsView() {
                   <User className="w-3.5 h-3.5 text-gray-300" />
                   <span>Lead: <strong className="text-white">{p.lead_researcher}</strong></span>
                 </div>
-                {p.team_members && (
-                  <div className="flex items-center space-x-1 text-[11px] text-gray-400">
-                    <Users className="w-3.5 h-3.5" />
-                    <span className="truncate max-w-[150px]">{p.team_members}</span>
-                  </div>
-                )}
+                <span className="inline-flex items-center space-x-1 text-[#19C7D9] font-semibold group-hover:translate-x-0.5 transition-transform">
+                  <span>Inspect Project</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </span>
               </div>
             </div>
           ))}
         </div>
       )}
+
+      <RecordDossierModal
+        target={selectedProject ? { kind: 'project', record: selectedProject } : null}
+        onClose={() => setSelectedProject(null)}
+        onProjectUpdated={(updated) => {
+          setProjects((prev) => prev.map((item) => (item.id === updated.id ? updated : item)));
+          setSelectedProject(updated);
+        }}
+      />
     </div>
   );
 }

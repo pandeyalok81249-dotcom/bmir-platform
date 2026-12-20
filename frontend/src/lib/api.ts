@@ -34,6 +34,7 @@ export const bmirApi = {
 
       const res = await fetch(`${API_BASE}/innovations?${searchParams.toString()}`, {
         headers: getAuthHeader(),
+        cache: 'no-store',
       });
       if (res.ok) return await res.json();
     } catch (err) {
@@ -45,14 +46,28 @@ export const bmirApi = {
   async getInnovationDetail(id: string): Promise<any> {
     const res = await fetch(`${API_BASE}/innovations/${id}`, {
       headers: getAuthHeader(),
+      cache: 'no-store',
     });
     if (!res.ok) throw new Error('Failed to load innovation detail');
     return await res.json();
   },
 
+  async updateInnovation(id: string, payload: Partial<Innovation>): Promise<{ message: string; id: string; innovation: Innovation }> {
+    const res = await fetch(`${API_BASE}/innovations/${encodeURIComponent(id)}`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json', ...getAuthHeader() },
+      body: JSON.stringify(payload),
+    });
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({}));
+      throw new Error(err.error?.message || err.detail || `Failed to save innovation changes (${res.status})`);
+    }
+    return await res.json();
+  },
+
   async getDomainsList(): Promise<{ domain: string; count: number }[]> {
     try {
-      const res = await fetch(`${API_BASE}/innovations/domains/list`);
+      const res = await fetch(`${API_BASE}/innovations/domains/list`, { cache: 'no-store' });
       if (res.ok) return await res.json();
     } catch {}
     return [];
@@ -67,6 +82,7 @@ export const bmirApi = {
 
       const res = await fetch(`${API_BASE}/patents?${searchParams.toString()}`, {
         headers: getAuthHeader(),
+        cache: 'no-store',
       });
       if (res.ok) return await res.json();
     } catch {}
@@ -76,8 +92,22 @@ export const bmirApi = {
   async getPatentDetail(id: string): Promise<PatentRecord> {
     const res = await fetch(`${API_BASE}/patents/${id}`, {
       headers: getAuthHeader(),
+      cache: 'no-store',
     });
     if (!res.ok) throw new Error('Patent record not found');
+    return await res.json();
+  },
+
+  async updatePatentRecord(id: string, payload: Partial<PatentRecord>): Promise<{ message: string; patent: PatentRecord }> {
+    const res = await fetch(`${API_BASE}/patents/${encodeURIComponent(id)}`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json', ...getAuthHeader() },
+      body: JSON.stringify(payload),
+    });
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({}));
+      throw new Error(err.error?.message || err.detail || `Failed to update patent record (${res.status})`);
+    }
     return await res.json();
   },
 
@@ -88,15 +118,30 @@ export const bmirApi = {
       if (params?.domain) searchParams.set('domain', params.domain);
       if (params?.status) searchParams.set('status', params.status);
 
-      const res = await fetch(`${API_BASE}/projects?${searchParams.toString()}`);
+      const res = await fetch(`${API_BASE}/projects?${searchParams.toString()}`, {
+        cache: 'no-store',
+      });
       if (res.ok) return await res.json();
     } catch {}
     return [];
   },
 
   async getProjectDetail(id: string): Promise<ResearchProject> {
-    const res = await fetch(`${API_BASE}/projects/${id}`);
+    const res = await fetch(`${API_BASE}/projects/${id}`, { cache: 'no-store' });
     if (!res.ok) throw new Error('Project not found');
+    return await res.json();
+  },
+
+  async updateResearchProject(id: string, payload: Partial<ResearchProject>): Promise<{ message: string; project: ResearchProject }> {
+    const res = await fetch(`${API_BASE}/projects/${encodeURIComponent(id)}`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json', ...getAuthHeader() },
+      body: JSON.stringify(payload),
+    });
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({}));
+      throw new Error(err.error?.message || err.detail || `Failed to update research project (${res.status})`);
+    }
     return await res.json();
   },
 
@@ -170,6 +215,7 @@ export const bmirApi = {
     try {
       const res = await fetch(`${API_BASE}/dashboard/stats`, {
         headers: getAuthHeader(),
+        cache: 'no-store',
       });
       if (res.ok) {
         const data = await res.json();
@@ -182,12 +228,12 @@ export const bmirApi = {
       console.warn('Dashboard stats fetch notice, using authentic dataset:', err);
     }
 
-    // Authentic BMIR 2.0 Telemetry (27 Innovations, 10 Patents, 4 Projects)
+    // Authentic Telemetry Fallback (27 Innovations, 10 Patents, 4 Projects)
     return {
       metrics: {
         total_innovations: 27,
-        verified_innovations: 1,
-        pending_innovations: 14,
+        verified_innovations: 2,
+        pending_innovations: 13,
         draft_innovations: 12,
         total_patents: 10,
         published_patents: 3,
@@ -204,7 +250,7 @@ export const bmirApi = {
         total_documents: 2,
       },
       verification_breakdown: {
-        innovations: { 'Verified': 1, 'Pending verification': 14, 'Draft': 12 },
+        innovations: { 'Verified': 2, 'Pending verification': 13, 'Draft': 12 },
         patents: { 'Verified': 3, 'Pending verification': 7 },
         projects: { 'Verified': 3, 'Pending verification': 1 },
       },
@@ -212,66 +258,66 @@ export const bmirApi = {
         {
           id: 'inno-1',
           project_code: 'BMIR-AGR-001',
-          title: 'KRISHI-BODH: Soil & Crop Diagnostic Unit',
-          domain: 'Agriculture & Smart Farming',
-          development_stage: 'Prototype',
-          verification_status: 'Verified',
-          patent_status: 'Published (IPO Issue 23/2026)',
+          title: 'KRISHI-BODH ONE',
+          domain: 'Agriculture',
+          development_stage: 'Concept',
+          verification_status: 'Draft',
+          patent_status: 'Not filed / unverified',
         },
         {
           id: 'inno-2',
-          project_code: 'BMIR-ENG-002',
-          title: 'Clean Hydrogen Composite Storage Cylinder',
-          domain: 'Renewable Energy',
+          project_code: 'BMIR-AGR-005',
+          title: 'Intelligent Maize Dryer',
+          domain: 'Agriculture',
           development_stage: 'Prototype',
           verification_status: 'Verified',
-          patent_status: 'Published (IPO Issue 24/2026)',
+          patent_status: 'Complete (IPO Issue 24/2026)',
         },
         {
           id: 'inno-3',
-          project_code: 'BMIR-HLT-003',
-          title: 'AI-SHRUTI: Acoustic Respiratory Biomarker Analyzer',
-          domain: 'Healthcare & Medical Technology',
-          development_stage: 'Feasibility',
+          project_code: 'BMIR-AGR-016',
+          title: 'Hybrid Maize Seed Production',
+          domain: 'Agriculture',
+          development_stage: 'Prototype',
           verification_status: 'Verified',
-          patent_status: 'Published (IPO Issue 42/2026)',
+          patent_status: 'Complete (IPO Issue 23/2026)',
         },
         {
           id: 'inno-4',
-          project_code: 'BMIR-ROB-004',
-          title: 'MAKHANA-ROVER: Aquatic Wetland Harvesting System',
-          domain: 'Robotics & Automation',
-          development_stage: 'Feasibility',
+          project_code: 'BMIR-ENG-023',
+          title: 'Hydrogen Gas Cylinder',
+          domain: 'Energy',
+          development_stage: 'Prototype',
           verification_status: 'Pending verification',
-          patent_status: 'Provisional Application Filed',
+          patent_status: 'Complete (inventor register; Form 2 pending)',
         },
       ],
       recent_patents: [
         {
           id: 'pat-1',
-          application_number: '202631023777',
-          title: 'Intelligent Agricultural Biomass & Maize Dryer',
+          application_number: '202631048563',
+          title: 'Hybrid Maize Seed Production',
           patent_type: 'Published',
-          legal_status: 'Official Patent Office Journal Published',
+          legal_status: 'Official Journal Published',
           journal_issue: 'Issue 23/2026',
           verification_status: 'Verified',
         },
         {
           id: 'pat-2',
           application_number: '202631058488',
-          title: 'Safe High-Pressure Composite Hydrogen Storage System',
+          title: 'Intelligent Maize Dryer & Conditioning System',
           patent_type: 'Published',
-          legal_status: 'Official Patent Office Journal Published',
+          legal_status: 'Official Journal Published',
           journal_issue: 'Issue 24/2026',
           verification_status: 'Verified',
         },
         {
           id: 'pat-3',
-          application_number: '202631093158',
-          title: 'Non-Invasive Acoustic Respiratory Screening Method',
+          application_number: '202631065492',
+          title: 'Hydrogen Gas Cylinder Storage System',
           patent_type: 'Published',
-          legal_status: 'Official Patent Office Journal Published',
-          journal_issue: 'Issue 42/2026',
+          legal_status: 'Official Journal Published',
+          journal_issue: 'Issue 24/2026',
           verification_status: 'Verified',
         },
       ],
@@ -279,7 +325,7 @@ export const bmirApi = {
         {
           id: 'prj-1',
           project_code: 'BMIR-PRJ-01',
-          title: 'KRISHI-BODH: Real-time Multi-spectral Soil Diagnostic Unit',
+          title: 'KRISHI-BODH: Real-time Multi-spectral Soil & Crop Diagnostic Unit',
           domain: 'Agriculture & Smart Farming',
           progress_pct: 35,
           status: 'Active',
@@ -331,14 +377,14 @@ export const bmirApi = {
           id: 'act-1',
           action: 'OFFICIAL_IPO_DISCLOSURE',
           resource_type: 'PatentRecord',
-          details: { journal_issue: 'Issue 23/2026', title: 'Intelligent Agricultural Dryer' },
+          details: { journal_issue: 'Issue 23/2026', title: 'Hybrid Maize Seed Production (202631048563)' },
           timestamp: new Date().toISOString(),
         },
         {
           id: 'act-2',
-          action: 'VERIFIED_INSPECTION',
-          resource_type: 'Innovation',
-          details: { title: 'KRISHI-BODH Multispectral Soil Sensor' },
+          action: 'OFFICIAL_IPO_DISCLOSURE',
+          resource_type: 'PatentRecord',
+          details: { journal_issue: 'Issue 24/2026', title: 'Intelligent Maize Dryer & Conditioning System (202631058488)' },
           timestamp: new Date().toISOString(),
         },
       ],
